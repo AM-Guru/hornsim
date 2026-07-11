@@ -1,0 +1,2000 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-06",
+  "samples": [
+    {
+      "id": "train-horn-nathan-k5la-commons",
+      "hornType": "train-horn",
+      "displayName": "Nathan AirChime K5LA",
+      "file": "train-horn/train-horn-nathan-k5la-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 21.432,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-nathan-k5la",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as an AirChime K5LA locomotive horn recording."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-nathan-k3la",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K3LA field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k5hl",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K5HL field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k5lla",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K5LLA field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k3h",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K3H field audio is unavailable."
+        }
+      ],
+      "source": {
+        "title": "AirChime K5LA.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:AirChime_K5LA.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/AirChime_K5LA.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air five-chime horn",
+        "manufacturer": "Nathan AirChime",
+        "model": "K5LA"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Five-chime locomotive horn reference with a broad chord-like spectrum.",
+        "Useful for comparing simulated multi-bell beating, chord spread, and attack envelope."
+      ]
+    },
+    {
+      "id": "train-horn-nathan-k5la-synth-commons",
+      "hornType": "train-horn",
+      "displayName": "Nathan AirChime K5LA Synthetic Reference",
+      "file": "train-horn/train-horn-nathan-k5la-synth-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 8.706,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 500,
+      "presetMappings": [
+        {
+          "presetId": "preset-nathan-k5la",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "File title identifies a Nathan AirChime K5LA horn sound for direct K5LA comparison."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-nathan-k3la",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K3LA field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k5hl",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K5HL field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k5lla",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K5LLA field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k3h",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan AirChime K-series sample used as a family reference where exact K3H field audio is unavailable."
+        }
+      ],
+      "source": {
+        "title": "Sound of American Train Horn Nathan Airchime K5LA.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Sound_of_American_Train_Horn_Nathan_Airchime_K5LA.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Sound_of_American_Train_Horn_Nathan_Airchime_K5LA.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "WeenyBeany",
+        "license": "CC BY 4.0",
+        "attribution": "WeenyBeany via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air five-chime horn reference",
+        "manufacturer": "Nathan AirChime",
+        "model": "K5LA",
+        "variant": "created reference recording"
+      },
+      "recordingContext": {
+        "environment": "Created horn-sound reference",
+        "microphoneOrEnvironment": "Synthetic or produced reference; environment not specified on local metadata",
+        "isSynthesized": true,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Produced K5LA reference gives a cleaner comparison point than outdoor pass-by recordings.",
+        "Useful for separating chord identity from environmental reflections and vehicle noise."
+      ]
+    },
+    {
+      "id": "train-horn-nathan-p5-commons",
+      "hornType": "train-horn",
+      "displayName": "Nathan AirChime P5",
+      "file": "train-horn/train-horn-nathan-p5-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 23.359,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-nathan-p5",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as a Nathan P5 locomotive horn recording."
+        },
+        {
+          "presetId": "preset-nathan-m5",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan five-chime P-series sample used as a family comparison for the M5 preset."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        }
+      ],
+      "source": {
+        "title": "Nathan P5.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Nathan_P5.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Nathan_P5.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air five-chime horn",
+        "manufacturer": "Nathan AirChime",
+        "model": "P5"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Nathan P-series sample adds a different bell voicing than the K-series recordings.",
+        "Useful for comparing chord spacing and timbral balance across Nathan horn families."
+      ]
+    },
+    {
+      "id": "train-horn-nathan-p5-synth-commons",
+      "hornType": "train-horn",
+      "displayName": "Nathan AirChime P5 Synthetic Reference",
+      "file": "train-horn/train-horn-nathan-p5-synth-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 8.433,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 500,
+      "presetMappings": [
+        {
+          "presetId": "preset-nathan-p5",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "File title identifies a Nathan AirChime P5 horn sound for direct P5 comparison."
+        },
+        {
+          "presetId": "preset-nathan-m5",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Produced P5 reference gives another five-chime Nathan comparison for M5 behavior."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        }
+      ],
+      "source": {
+        "title": "Sound of American Train Horn Nathan Airchime P5.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Sound_of_American_Train_Horn_Nathan_Airchime_P5.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Sound_of_American_Train_Horn_Nathan_Airchime_P5.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "WeenyBeany",
+        "license": "CC BY 4.0",
+        "attribution": "WeenyBeany via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air five-chime horn reference",
+        "manufacturer": "Nathan AirChime",
+        "model": "P5",
+        "variant": "created reference recording"
+      },
+      "recordingContext": {
+        "environment": "Created horn-sound reference",
+        "microphoneOrEnvironment": "Synthetic or produced reference; environment not specified on local metadata",
+        "isSynthesized": true,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Produced P5 reference provides a clean five-chime Nathan comparison.",
+        "Useful for measuring chord identity without strong outdoor ambience."
+      ]
+    },
+    {
+      "id": "train-horn-nathan-m5-commons",
+      "hornType": "train-horn",
+      "displayName": "Nathan AirChime M5",
+      "file": "train-horn/train-horn-nathan-m5-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 17.833,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-nathan-m5",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as a Nathan M5 locomotive horn recording."
+        },
+        {
+          "presetId": "preset-nathan-p5",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Nathan five-chime M-series sample used as a family comparison for the P5 preset."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        }
+      ],
+      "source": {
+        "title": "Nathan M5.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Nathan_M5.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Nathan_M5.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air five-chime horn",
+        "manufacturer": "Nathan AirChime",
+        "model": "M5"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Nathan M5 sample broadens the Nathan five-chime comparison set.",
+        "Useful for contrasting bell voicing and decay with P5 and K5LA recordings."
+      ]
+    },
+    {
+      "id": "train-horn-leslie-s5t-commons",
+      "hornType": "train-horn",
+      "displayName": "Leslie S-5T",
+      "file": "train-horn/train-horn-leslie-s5t-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 18.158,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-leslie-s5t",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as a Leslie S-5T locomotive horn recording."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-leslie-s5t",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie multi-chime horn behavior."
+        },
+        {
+          "presetId": "preset-leslie-s3l",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie multi-chime horn behavior."
+        },
+        {
+          "presetId": "preset-leslie-a200",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie air-horn behavior."
+        }
+      ],
+      "source": {
+        "title": "Leslie S-5T.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Leslie_S-5T.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Leslie_S-5T.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air multi-chime horn",
+        "manufacturer": "Leslie",
+        "model": "S-5T"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Leslie five-chime sample gives a strong contrast to Nathan five-chime timbre.",
+        "Useful for comparing bell attack and chord balance across manufacturers."
+      ]
+    },
+    {
+      "id": "train-horn-leslie-s3l-commons",
+      "hornType": "train-horn",
+      "displayName": "Leslie S-3L",
+      "file": "train-horn/train-horn-leslie-s3l-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 12.399,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-leslie-s3l",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as a Leslie S-3L locomotive horn recording."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-leslie-s5t",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie multi-chime horn behavior."
+        },
+        {
+          "presetId": "preset-leslie-s3l",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie multi-chime horn behavior."
+        },
+        {
+          "presetId": "preset-leslie-a200",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie air-horn behavior."
+        }
+      ],
+      "source": {
+        "title": "Leslie S-3L.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Leslie_S-3L.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Leslie_S-3L.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air three-chime horn",
+        "manufacturer": "Leslie",
+        "model": "S-3L"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Leslie three-chime sample helps separate chime count from manufacturer voicing.",
+        "Useful for comparing simpler multi-bell spectra against five-chime horns."
+      ]
+    },
+    {
+      "id": "train-horn-leslie-a200-156-commons",
+      "hornType": "train-horn",
+      "displayName": "Leslie Tyfon A200-156",
+      "file": "train-horn/train-horn-leslie-a200-156-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 8.499,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-leslie-a200",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as a Leslie A200-156 locomotive horn recording."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-leslie-s5t",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie multi-chime horn behavior."
+        },
+        {
+          "presetId": "preset-leslie-s3l",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie multi-chime horn behavior."
+        },
+        {
+          "presetId": "preset-leslie-a200",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Leslie Tyfon recording used as a family reference for Leslie air-horn behavior."
+        }
+      ],
+      "source": {
+        "title": "Leslie A200-156.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Leslie_A200-156.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Leslie_A200-156.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air horn",
+        "manufacturer": "Leslie",
+        "model": "Tyfon A200-156"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Shorter Leslie locomotive-horn recording with a different timbral center than the Nathan K5LA.",
+        "Useful for comparing single-family horn brightness and decay against Nathan samples."
+      ]
+    },
+    {
+      "id": "train-horn-wabco-e2-commons",
+      "hornType": "train-horn",
+      "displayName": "WABCO E2",
+      "file": "train-horn/train-horn-wabco-e2-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 15.766,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-wabco-e2",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as a WABCO E2 locomotive horn recording."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        }
+      ],
+      "source": {
+        "title": "WABCO E2.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:WABCO_E2.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/WABCO_E2.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air horn",
+        "manufacturer": "WABCO",
+        "model": "E2"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "WABCO E2 recording gives a non-Nathan, non-Leslie locomotive horn reference.",
+        "Useful for comparing older air-horn voicing and spectral concentration."
+      ]
+    },
+    {
+      "id": "train-horn-wabco-e2-b1-commons",
+      "hornType": "train-horn",
+      "displayName": "WABCO E2-B1",
+      "file": "train-horn/train-horn-wabco-e2-b1-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 17.601,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-wabco-e2",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "WABCO E2-B1 is used as a variant-family reference for the WABCO E2 preset."
+        },
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        }
+      ],
+      "source": {
+        "title": "WABCO E2-B1.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:WABCO_E2-B1.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/WABCO_E2-B1.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air horn",
+        "manufacturer": "WABCO",
+        "model": "E2-B1"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "WABCO E2-B1 variant adds same-family variation for the WABCO preset.",
+        "Useful for comparing how model variants change attack and steady-state tone."
+      ]
+    },
+    {
+      "id": "train-horn-prime-pm920-commons",
+      "hornType": "train-horn",
+      "displayName": "Prime PM-920",
+      "file": "train-horn/train-horn-prime-pm920-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 20.108,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-nathan-k5la",
+          "matchType": "same-mechanism",
+          "confidence": "approximation",
+          "notes": "Prime locomotive air-horn sample is included as a non-Nathan comparison for multi-chime behavior."
+        }
+      ],
+      "source": {
+        "title": "Prime PM-920.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Prime_PM-920.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Prime_PM-920.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air horn",
+        "manufacturer": "Prime Manufacturing",
+        "model": "PM-920"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Prime PM-920 adds another manufacturer and bell geometry to the train-horn library.",
+        "Useful as a contrast case for broad train-horn classification and clustering."
+      ]
+    },
+    {
+      "id": "train-horn-prime-pm990-commons",
+      "hornType": "train-horn",
+      "displayName": "Prime PM-990",
+      "file": "train-horn/train-horn-prime-pm990-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 19.992,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-nathan-p5",
+          "matchType": "same-mechanism",
+          "confidence": "approximation",
+          "notes": "Prime locomotive air-horn sample is included as a non-Nathan comparison for five-chime-like behavior."
+        }
+      ],
+      "source": {
+        "title": "Prime PM-990.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Prime_PM-990.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Prime_PM-990.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "HarveyHenkelmann",
+        "license": "CC0",
+        "attribution": "HarveyHenkelmann via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "locomotive air horn",
+        "mechanism": "compressed-air horn",
+        "manufacturer": "Prime Manufacturing",
+        "model": "PM-990"
+      },
+      "recordingContext": {
+        "environment": "Isolated horn recording",
+        "microphoneOrEnvironment": "Wikimedia Commons user recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Prime PM-990 provides another locomotive-horn timbre outside the Nathan and Leslie families.",
+        "Useful for training comparisons that should not overfit one manufacturer."
+      ]
+    },
+    {
+      "id": "train-horn-diesel-pass-gold-tape",
+      "hornType": "train-horn",
+      "displayName": "Diesel Train Passes with Horn",
+      "file": "train-horn/train-horn-diesel-pass-gold-tape.mp3",
+      "format": "mp3",
+      "durationSeconds": 46.453,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 114,
+      "presetMappings": [
+        {
+          "presetId": "preset-train-horn",
+          "matchType": "environment-variant",
+          "confidence": "sourced",
+          "notes": "Pass-by sound-effect recording includes horn sound with distance, motion, and train ambience."
+        },
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "approximation",
+          "notes": "Distant horn in a pass-by context provides an environmental comparison for generic horn radiation."
+        }
+      ],
+      "source": {
+        "title": "G48-11-Diesel Train Passes with Horn.mp3",
+        "pageUrl": "https://archive.org/details/GOLD_TAPE_47_48_49_Trains",
+        "downloadUrl": "https://archive.org/download/GOLD_TAPE_47_48_49_Trains/G48-11-Diesel%20Train%20Passes%20with%20Horn.mp3",
+        "sourceName": "Internet Archive",
+        "creator": "USC Cinema and/or Sunset Editorial Collection",
+        "license": "CC0 1.0 Universal",
+        "attribution": "GOLD TAPE: 47 48 49 Trains via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under CC0 1.0 Universal."
+      },
+      "classification": {
+        "family": "diesel locomotive field/sound-effect recording",
+        "mechanism": "compressed-air train horn with passing-train ambience",
+        "manufacturer": "Unknown",
+        "model": "unspecified diesel locomotive horn"
+      },
+      "recordingContext": {
+        "environment": "Train pass-by with ambient vehicle noise",
+        "microphoneOrEnvironment": "Sound-effects library recording with distance and motion cues",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Includes train pass-by ambience around the horn, useful for real-world context beyond isolated horn blasts.",
+        "Useful for comparing how distance, Doppler-like motion, and background noise affect perceived horn tone."
+      ],
+      "warnings": [
+        "This file is a sound-effect-library clip rather than a labeled manufacturer/model recording."
+      ]
+    },
+    {
+      "id": "air-raid-siren-china-commons",
+      "hornType": "siren",
+      "displayName": "Air Raid Alarm in China",
+      "file": "air-raid-siren/air-raid-siren-china-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 45.007,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 107,
+      "presetMappings": [
+        {
+          "presetId": "preset-air-raid-siren",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Air-raid or civil-defense warning-siren recording with relevant rise, sustain, and outdoor propagation behavior."
+        },
+        {
+          "presetId": "preset-wwii-air-raid",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Warning-siren recording used as a mechanism reference for the WWII air-raid siren preset."
+        }
+      ],
+      "source": {
+        "title": "Air raid alarm in China.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Air_raid_alarm_in_China.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Air_raid_alarm_in_China.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "Huang Sir",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Huang Sir via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "air-raid warning siren",
+        "mechanism": "public warning siren with long-distance outdoor propagation",
+        "manufacturer": "Unknown municipal warning system",
+        "model": "unspecified air-raid siren"
+      },
+      "recordingContext": {
+        "environment": "Outdoor urban air-raid alarm",
+        "microphoneOrEnvironment": "Field recording with strong environmental reflections and distance cues",
+        "isSynthesized": false,
+        "isExcerpt": true
+      },
+      "analysisNotes": [
+        "Long-range warning-siren sample with environmental reflections and slow tonal movement.",
+        "Useful for comparing sustained alarm spectra and outdoor echo against cleaner siren recordings."
+      ],
+      "warnings": [
+        "Local file is a 45-second excerpt from the longer source recording.",
+        "Excerpt was transcoded to Ogg Opus for manageable repository size."
+      ]
+    },
+    {
+      "id": "air-raid-siren-ukraine-commons",
+      "hornType": "siren",
+      "displayName": "Air Raid Alert in Ukraine",
+      "file": "air-raid-siren/air-raid-siren-ukraine-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 79.808,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 112,
+      "presetMappings": [
+        {
+          "presetId": "preset-air-raid-siren",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Air-raid or civil-defense warning-siren recording with relevant rise, sustain, and outdoor propagation behavior."
+        },
+        {
+          "presetId": "preset-wwii-air-raid",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Warning-siren recording used as a mechanism reference for the WWII air-raid siren preset."
+        }
+      ],
+      "source": {
+        "title": "Air Raid Alert - Ukraine during russian invasion 2022.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Air_Raid_Alert_-_Ukraine_during_russian_invasion_2022.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Air_Raid_Alert_-_Ukraine_during_russian_invasion_2022.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "Lystopad",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Lystopad via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "air-raid warning siren",
+        "mechanism": "outdoor public warning siren",
+        "manufacturer": "Unknown municipal warning system",
+        "model": "unspecified air-raid siren"
+      },
+      "recordingContext": {
+        "environment": "Outdoor urban air-raid alert",
+        "microphoneOrEnvironment": "Field recording with urban reflections and background ambience",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Modern air-raid-alert recording with strong environmental context and audible distance cues.",
+        "Useful for comparing warning-siren modulation over time and urban propagation effects."
+      ],
+      "warnings": [
+        "The file title references an active-war context; keep educational presentation age-appropriate."
+      ]
+    },
+    {
+      "id": "air-raid-siren-luftschutzsirene-commons",
+      "hornType": "siren",
+      "displayName": "Luftschutzsirene",
+      "file": "air-raid-siren/air-raid-siren-luftschutzsirene-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 2.21,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitrateKbps": 80,
+      "presetMappings": [
+        {
+          "presetId": "preset-air-raid-siren",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Air-raid or civil-defense warning-siren recording with relevant rise, sustain, and outdoor propagation behavior."
+        },
+        {
+          "presetId": "preset-wwii-air-raid",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Warning-siren recording used as a mechanism reference for the WWII air-raid siren preset."
+        }
+      ],
+      "source": {
+        "title": "De-Luftschutzsirene.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:De-Luftschutzsirene.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/De-Luftschutzsirene.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "Jeuwre",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Jeuwre via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "air-raid warning siren",
+        "mechanism": "short siren pronunciation/reference clip",
+        "manufacturer": "Unknown",
+        "model": "Luftschutzsirene reference"
+      },
+      "recordingContext": {
+        "environment": "Short reference clip",
+        "microphoneOrEnvironment": "Compact reference recording; microphone and location not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Very short siren reference useful for quick waveform and onset inspection.",
+        "Useful as a compact contrast to the longer field recordings in this library."
+      ]
+    },
+    {
+      "id": "tornado-siren-thunderbolt-1003-commons",
+      "hornType": "siren",
+      "displayName": "Federal Signal Thunderbolt 1003",
+      "file": "tornado-siren/tornado-siren-thunderbolt-1003-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 30.006,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 124,
+      "presetMappings": [
+        {
+          "presetId": "preset-federal-thunderbolt",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Thunderbolt 1003 field recording is a close family reference for the Thunderbolt 1000 preset."
+        },
+        {
+          "presetId": "preset-tornado-dual",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Outdoor warning-siren recording for comparison with the dual-tone tornado siren preset."
+        },
+        {
+          "presetId": "preset-federal-sd10",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Mechanical warning-siren recording used as a dual-tone civil-defense siren reference."
+        },
+        {
+          "presetId": "preset-federal-thunderbolt",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Mechanical warning-siren recording used as a blower/projector siren comparison."
+        }
+      ],
+      "source": {
+        "title": "Federal Signal Thunderbolt 1003 video.ogv",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Federal_Signal_Thunderbolt_1003_video.ogv",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Federal_Signal_Thunderbolt_1003_video.ogv",
+        "sourceName": "Wikimedia Commons",
+        "creator": "Ben Franske",
+        "license": "CC BY-SA 4.0 / GFDL options",
+        "attribution": "Ben Franske via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "tornado/civil-defense siren",
+        "mechanism": "blower-fed rotating mechanical siren",
+        "manufacturer": "Federal Signal",
+        "model": "Thunderbolt 1003"
+      },
+      "recordingContext": {
+        "environment": "Outdoor warning siren test",
+        "microphoneOrEnvironment": "Audio excerpt from Ogg video with outdoor reflections",
+        "isSynthesized": false,
+        "isExcerpt": true
+      },
+      "analysisNotes": [
+        "Mechanical siren sample with a strong outdoor warning tone and rotating-projector character.",
+        "Useful for comparing chopper tone, blower support, and Doppler-like rotation effects."
+      ],
+      "warnings": [
+        "Local file is a 30-second audio excerpt from an Ogg video source.",
+        "Excerpt was transcoded to Ogg Opus for analysis and manageable repository size."
+      ]
+    },
+    {
+      "id": "tornado-siren-aca-allertor-125-commons",
+      "hornType": "siren",
+      "displayName": "ACA Allertor 125",
+      "file": "tornado-siren/tornado-siren-aca-allertor-125-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 30.006,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 85,
+      "presetMappings": [
+        {
+          "presetId": "preset-tornado-dual",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "ACA Allertor 125 recording gives an outdoor mechanical tornado-siren reference."
+        },
+        {
+          "presetId": "preset-tornado-dual",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Outdoor warning-siren recording for comparison with the dual-tone tornado siren preset."
+        },
+        {
+          "presetId": "preset-federal-sd10",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Mechanical warning-siren recording used as a dual-tone civil-defense siren reference."
+        },
+        {
+          "presetId": "preset-federal-thunderbolt",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Mechanical warning-siren recording used as a blower/projector siren comparison."
+        }
+      ],
+      "source": {
+        "title": "ACA Allertor 125 video.ogv",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:ACA_Allertor_125_video.ogv",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/ACA_Allertor_125_video.ogv",
+        "sourceName": "Wikimedia Commons",
+        "creator": "Ben Franske",
+        "license": "CC BY-SA 4.0 / GFDL options",
+        "attribution": "Ben Franske via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "tornado/civil-defense siren",
+        "mechanism": "rotating mechanical warning siren",
+        "manufacturer": "Alerting Communicators of America / American Signal Corporation",
+        "model": "Allertor 125"
+      },
+      "recordingContext": {
+        "environment": "Outdoor warning siren test",
+        "microphoneOrEnvironment": "Audio excerpt from Ogg video with outdoor reflections",
+        "isSynthesized": false,
+        "isExcerpt": true
+      },
+      "analysisNotes": [
+        "Outdoor severe-weather-warning siren test with clear mechanical rise and sustained output.",
+        "Useful for comparing alert-mode sweep behavior against Federal Signal and Whelen samples."
+      ],
+      "warnings": [
+        "Local file is a 30-second audio excerpt from an Ogg video source.",
+        "Excerpt was transcoded to Ogg Opus for analysis and manageable repository size."
+      ]
+    },
+    {
+      "id": "tornado-siren-whelen-commons",
+      "hornType": "siren",
+      "displayName": "Whelen WPS-2806",
+      "file": "tornado-siren/tornado-siren-whelen-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 14.405,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-tornado-dual",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Outdoor warning-siren recording for comparison with the dual-tone tornado siren preset."
+        },
+        {
+          "presetId": "preset-federal-sd10",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Mechanical warning-siren recording used as a dual-tone civil-defense siren reference."
+        },
+        {
+          "presetId": "preset-federal-thunderbolt",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Mechanical warning-siren recording used as a blower/projector siren comparison."
+        }
+      ],
+      "source": {
+        "title": "Whelen WPS-2806 siren.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Whelen_WPS-2806_siren.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Whelen_WPS-2806_siren.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "Ben Franske",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Ben Franske via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "tornado/civil-defense siren",
+        "mechanism": "outdoor electronic warning siren through projector array",
+        "manufacturer": "Whelen Engineering",
+        "model": "WPS-2806"
+      },
+      "recordingContext": {
+        "environment": "Outdoor warning siren recording",
+        "microphoneOrEnvironment": "Field recording with environmental propagation and siren rotation/directivity cues",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Electronic outdoor siren sample contrasts with chopper-based mechanical sirens.",
+        "Useful for comparing tonal steadiness and high-frequency content against rotating mechanical sirens."
+      ]
+    },
+    {
+      "id": "siren-air-raid-sound-effects-2",
+      "hornType": "siren",
+      "displayName": "Air Raid Siren Sound Effect",
+      "file": "siren/siren-air-raid-sound-effects-2.mp3",
+      "format": "mp3",
+      "durationSeconds": 9.662,
+      "sampleRateHz": 24000,
+      "channels": 2,
+      "bitrateKbps": 70,
+      "presetMappings": [
+        {
+          "presetId": "preset-air-raid-siren",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Air-raid or civil-defense warning-siren recording with relevant rise, sustain, and outdoor propagation behavior."
+        },
+        {
+          "presetId": "preset-wwii-air-raid",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Warning-siren recording used as a mechanism reference for the WWII air-raid siren preset."
+        },
+        {
+          "presetId": "preset-federal-sd10",
+          "matchType": "same-mechanism",
+          "confidence": "approximation",
+          "notes": "Sound-effect siren clip provides a compact civil-defense siren comparison."
+        }
+      ],
+      "source": {
+        "title": "air raid siren.mp3",
+        "pageUrl": "https://archive.org/details/Sound_Effects_2",
+        "downloadUrl": "https://archive.org/download/Sound_Effects_2/air%20raid%20siren.mp3",
+        "sourceName": "Internet Archive",
+        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
+        "license": "Not specified by Internet Archive item metadata",
+        "attribution": "Sound Effects 2 via Internet Archive",
+        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+      },
+      "classification": {
+        "family": "air-raid warning siren sound effect",
+        "mechanism": "rising and falling siren tone",
+        "manufacturer": "Unknown",
+        "model": "unspecified air-raid siren"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library clip",
+        "microphoneOrEnvironment": "Processed or library recording; original microphone and environment not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Compact air-raid siren clip useful for quick warning-siren analysis.",
+        "Different mastering and compression provide a microphone/source variation compared with field recordings."
+      ],
+      "warnings": [
+        "Sound Effects 2 item metadata does not identify the original siren model or recording location."
+      ]
+    },
+    {
+      "id": "siren-air-raid-2-sound-effects-2",
+      "hornType": "siren",
+      "displayName": "Air Raid Siren 2 Sound Effect",
+      "file": "siren/siren-air-raid-2-sound-effects-2.ogg",
+      "format": "ogg",
+      "durationSeconds": 4.519,
+      "sampleRateHz": 22255,
+      "channels": 2,
+      "bitrateKbps": 56,
+      "presetMappings": [
+        {
+          "presetId": "preset-air-raid-siren",
+          "matchType": "same-mechanism",
+          "confidence": "sourced",
+          "notes": "Air-raid or civil-defense warning-siren recording with relevant rise, sustain, and outdoor propagation behavior."
+        },
+        {
+          "presetId": "preset-wwii-air-raid",
+          "matchType": "same-mechanism",
+          "confidence": "engineering-estimate",
+          "notes": "Warning-siren recording used as a mechanism reference for the WWII air-raid siren preset."
+        },
+        {
+          "presetId": "preset-tornado-dual",
+          "matchType": "same-mechanism",
+          "confidence": "approximation",
+          "notes": "Second sound-effect siren clip provides another compact warning-siren comparison."
+        }
+      ],
+      "source": {
+        "title": "air raid siren 2.ogg",
+        "pageUrl": "https://archive.org/details/Sound_Effects_2",
+        "downloadUrl": "https://archive.org/download/Sound_Effects_2/air%20raid%20siren%202.ogg",
+        "sourceName": "Internet Archive",
+        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
+        "license": "Not specified by Internet Archive item metadata",
+        "attribution": "Sound Effects 2 via Internet Archive",
+        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+      },
+      "classification": {
+        "family": "air-raid warning siren sound effect",
+        "mechanism": "rising and falling siren tone",
+        "manufacturer": "Unknown",
+        "model": "unspecified air-raid siren"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library clip",
+        "microphoneOrEnvironment": "Processed or library recording; original microphone and environment not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Second compact siren clip supplies a different mastering and duration profile.",
+        "Useful for testing whether analysis features generalize beyond long outdoor recordings."
+      ],
+      "warnings": [
+        "Sound Effects 2 item metadata does not identify the original siren model or recording location."
+      ]
+    },
+    {
+      "id": "steam-whistle-red-library-boat-steam-whistle",
+      "hornType": "steam-whistle",
+      "displayName": "Boat Steam Whistle",
+      "file": "steam-whistle/steam-whistle-red-library-boat-steam-whistle.mp3",
+      "format": "mp3",
+      "durationSeconds": 43.564,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 99,
+      "presetMappings": [
+        {
+          "presetId": "preset-steam-single",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Steam or train whistle recording used to compare single-whistle attack, sustain, and decay."
+        },
+        {
+          "presetId": "preset-steam-chime",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Steam or train whistle recording used as a family reference for chime-whistle spectra."
+        }
+      ],
+      "source": {
+        "title": "R20-36-Boat Steam Whistle.mp3",
+        "pageUrl": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+        "downloadUrl": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R20-36-Boat%20Steam%20Whistle.mp3",
+        "sourceName": "Internet Archive",
+        "creator": "Red Library collection contributor not specified in item metadata",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Red Library: Bells, Horns, Whistles via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
+      },
+      "classification": {
+        "family": "steam whistle",
+        "mechanism": "steam-driven whistle resonator",
+        "manufacturer": "Unknown",
+        "model": "boat steam whistle"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library steam whistle",
+        "microphoneOrEnvironment": "Library recording; original microphone and setting not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Boat steam whistle adds a lower, broader whistle variant to the steam preset references.",
+        "Useful for comparing maritime whistle tone against train-whistle recordings."
+      ]
+    },
+    {
+      "id": "steam-whistle-red-library-high-train-whistle",
+      "hornType": "steam-whistle",
+      "displayName": "High Train Whistle",
+      "file": "steam-whistle/steam-whistle-red-library-high-train-whistle.mp3",
+      "format": "mp3",
+      "durationSeconds": 33.213,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 109,
+      "presetMappings": [
+        {
+          "presetId": "preset-steam-single",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Steam or train whistle recording used to compare single-whistle attack, sustain, and decay."
+        },
+        {
+          "presetId": "preset-steam-chime",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Steam or train whistle recording used as a family reference for chime-whistle spectra."
+        }
+      ],
+      "source": {
+        "title": "R21-49-High Train Whistle.mp3",
+        "pageUrl": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+        "downloadUrl": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R21-49-High%20Train%20Whistle.mp3",
+        "sourceName": "Internet Archive",
+        "creator": "Red Library collection contributor not specified in item metadata",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Red Library: Bells, Horns, Whistles via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
+      },
+      "classification": {
+        "family": "train whistle",
+        "mechanism": "steam or air whistle resonator",
+        "manufacturer": "Unknown",
+        "model": "high train whistle"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library train whistle",
+        "microphoneOrEnvironment": "Library recording; original microphone and setting not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "High-pitched train whistle supports analysis of brighter whistle harmonics.",
+        "Useful for comparing single high whistle behavior against longer chime-like whistle clips."
+      ]
+    },
+    {
+      "id": "steam-whistle-red-library-long-train-whistles",
+      "hornType": "steam-whistle",
+      "displayName": "Long Train Whistles",
+      "file": "steam-whistle/steam-whistle-red-library-long-train-whistles.mp3",
+      "format": "mp3",
+      "durationSeconds": 48.124,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 109,
+      "presetMappings": [
+        {
+          "presetId": "preset-steam-single",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Steam or train whistle recording used to compare single-whistle attack, sustain, and decay."
+        },
+        {
+          "presetId": "preset-steam-chime",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Steam or train whistle recording used as a family reference for chime-whistle spectra."
+        }
+      ],
+      "source": {
+        "title": "R21-50-Long Train Whistles.mp3",
+        "pageUrl": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+        "downloadUrl": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R21-50-Long%20Train%20Whistles.mp3",
+        "sourceName": "Internet Archive",
+        "creator": "Red Library collection contributor not specified in item metadata",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Red Library: Bells, Horns, Whistles via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
+      },
+      "classification": {
+        "family": "train whistle",
+        "mechanism": "steam or air whistle resonator",
+        "manufacturer": "Unknown",
+        "model": "long train whistles"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library train whistle",
+        "microphoneOrEnvironment": "Library recording; original microphone and setting not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Longer train-whistle clip captures sustained whistle behavior and repeated notes.",
+        "Useful for comparing attack, hold, and decay across several whistle gestures."
+      ]
+    },
+    {
+      "id": "vuvuzela-single-note-commons",
+      "hornType": "vuvuzela",
+      "displayName": "Vuvuzela Single Note",
+      "file": "vuvuzela/vuvuzela-single-note-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 4.069,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 160,
+      "presetMappings": [
+        {
+          "presetId": "preset-vuvuzela",
+          "matchType": "exact-model",
+          "confidence": "sourced",
+          "notes": "Wikimedia Commons file is labeled as a vuvuzela single-note recording."
+        }
+      ],
+      "source": {
+        "title": "Vuvuzela single note.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Vuvuzela_single_note.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Vuvuzela_single_note.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "DisillusionedBitterAndKnackered",
+        "license": "CC BY-SA 3.0",
+        "attribution": "DisillusionedBitterAndKnackered via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "plastic stadium horn",
+        "mechanism": "lip-reed blown horn",
+        "manufacturer": "Unknown",
+        "model": "vuvuzela"
+      },
+      "recordingContext": {
+        "environment": "Isolated instrument recording",
+        "microphoneOrEnvironment": "Close or room recording; exact microphone not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Single-note vuvuzela recording is a clean baseline for the vuvuzela preset.",
+        "Useful for comparing dominant fundamental tone and simple flared tube radiation."
+      ]
+    },
+    {
+      "id": "vuvuzela-harmonics-1-to-3-commons",
+      "hornType": "vuvuzela",
+      "displayName": "Vuvuzela Harmonics 1 to 3",
+      "file": "vuvuzela/vuvuzela-harmonics-1-to-3-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 9.83,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 160,
+      "presetMappings": [
+        {
+          "presetId": "preset-vuvuzela",
+          "matchType": "environment-variant",
+          "confidence": "sourced",
+          "notes": "Vuvuzela harmonic exercise gives a player-technique variation for the vuvuzela preset."
+        }
+      ],
+      "source": {
+        "title": "Vuvuzela harmonics 1 to 3.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Vuvuzela_harmonics_1_to_3.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Vuvuzela_harmonics_1_to_3.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "DisillusionedBitterAndKnackered",
+        "license": "CC BY-SA 3.0",
+        "attribution": "DisillusionedBitterAndKnackered via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "plastic stadium horn",
+        "mechanism": "lip-reed blown horn with overblown harmonics",
+        "manufacturer": "Unknown",
+        "model": "vuvuzela",
+        "variant": "harmonics 1 to 3"
+      },
+      "recordingContext": {
+        "environment": "Isolated instrument recording",
+        "microphoneOrEnvironment": "Close or room recording; exact microphone not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Harmonic exercise shows how player input changes vuvuzela pitch and spectrum.",
+        "Useful for comparing overblown modes against the single-note vuvuzela reference."
+      ]
+    },
+    {
+      "id": "wind-instrument-trumpet-f5-commons",
+      "hornType": "wind-instrument",
+      "displayName": "Trumpet F5",
+      "file": "wind-instrument/wind-instrument-trumpet-f5-commons.ogg",
+      "format": "ogg",
+      "durationSeconds": 3.39,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "presetMappings": [
+        {
+          "presetId": "preset-trumpet",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Brass-lip-reed recording used as a trumpet preset reference with real player articulation."
+        },
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "approximation",
+          "notes": "Flared brass instrument audio provides a useful comparison for the generic exponential horn shape."
+        }
+      ],
+      "source": {
+        "title": "06. F5-trumpet.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:06._F5-trumpet.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/06._F5-trumpet.ogg",
+        "sourceName": "Wikimedia Commons",
+        "creator": "ПростоУчастник",
+        "license": "CC0",
+        "attribution": "ПростоУчастник via Wikimedia Commons",
+        "usageTerms": "Use according to the license listed on the Wikimedia Commons file page."
+      },
+      "classification": {
+        "family": "brass wind instrument",
+        "mechanism": "lip-reed trumpet through flared bell",
+        "manufacturer": "Unknown",
+        "model": "trumpet"
+      },
+      "recordingContext": {
+        "environment": "Isolated trumpet note recording",
+        "microphoneOrEnvironment": "Close or room recording; exact microphone not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Single trumpet note gives a clean brass-horn comparison for the trumpet preset.",
+        "Useful for analyzing harmonic series and bell radiation in a compact sample."
+      ]
+    },
+    {
+      "id": "wind-instrument-trumpet-david-carden-sample",
+      "hornType": "wind-instrument",
+      "displayName": "Trumpet Sample by David Carden",
+      "file": "wind-instrument/wind-instrument-trumpet-david-carden-sample.ogg",
+      "format": "ogg",
+      "durationSeconds": 48.772,
+      "sampleRateHz": 44100,
+      "channels": 2,
+      "bitrateKbps": 112,
+      "presetMappings": [
+        {
+          "presetId": "preset-trumpet",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Brass-lip-reed recording used as a trumpet preset reference with real player articulation."
+        },
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "approximation",
+          "notes": "Flared brass instrument audio provides a useful comparison for the generic exponential horn shape."
+        }
+      ],
+      "source": {
+        "title": "Trumpet Sample",
+        "pageUrl": "https://archive.org/details/DavidCardenTrumpetSample",
+        "downloadUrl": "https://archive.org/download/DavidCardenTrumpetSample/CBC20070825.ogg",
+        "sourceName": "Internet Archive",
+        "creator": "David Carden",
+        "license": "CC BY 2.5",
+        "attribution": "David Carden via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons Attribution 2.5."
+      },
+      "classification": {
+        "family": "brass wind instrument",
+        "mechanism": "lip-reed trumpet through flared bell",
+        "manufacturer": "Unknown",
+        "model": "trumpet"
+      },
+      "recordingContext": {
+        "environment": "Solo trumpet sample",
+        "microphoneOrEnvironment": "Internet Archive audio sample; microphone and room not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Longer trumpet sample adds real articulation and microphone variation.",
+        "Useful for comparing steady notes against performance gestures and room coloration."
+      ]
+    },
+    {
+      "id": "wind-instrument-trombone-blowing-archive",
+      "hornType": "wind-instrument",
+      "displayName": "Trombone Blowing",
+      "file": "wind-instrument/wind-instrument-trombone-blowing-archive.ogg",
+      "format": "ogg",
+      "durationSeconds": 36.737,
+      "sampleRateHz": 96000,
+      "channels": 2,
+      "bitrateKbps": 64,
+      "presetMappings": [
+        {
+          "presetId": "preset-trombone",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Trombone recording used to compare brass-lip-reed tone, slide instrument resonance, and player articulation."
+        },
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "approximation",
+          "notes": "Large flared brass instrument audio provides a useful comparison for the generic exponential horn shape."
+        }
+      ],
+      "source": {
+        "title": "Trombone_Blowing.ogg",
+        "pageUrl": "https://archive.org/details/Trombone_201711",
+        "downloadUrl": "https://archive.org/download/Trombone_201711/Trombone_Anonymous%2FTrombone_Blowing.ogg",
+        "sourceName": "Internet Archive",
+        "creator": "Shayne Ragg",
+        "license": "Public Domain Mark 1.0",
+        "attribution": "Shayne Ragg via Internet Archive",
+        "usageTerms": "Internet Archive metadata marks the item with Public Domain Mark 1.0."
+      },
+      "classification": {
+        "family": "brass wind instrument",
+        "mechanism": "lip-reed trombone through flared bell",
+        "manufacturer": "Unknown",
+        "model": "trombone"
+      },
+      "recordingContext": {
+        "environment": "Extended-technique trombone sample",
+        "microphoneOrEnvironment": "Archive instrument sample set; microphone and room not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Plain trombone blowing sample gives a direct low-brass reference.",
+        "Useful for comparing bore length and bell behavior against trumpet and generic horn samples."
+      ]
+    },
+    {
+      "id": "wind-instrument-trombone-fluttertongue-archive",
+      "hornType": "wind-instrument",
+      "displayName": "Trombone Flutter Tongue",
+      "file": "wind-instrument/wind-instrument-trombone-fluttertongue-archive.ogg",
+      "format": "ogg",
+      "durationSeconds": 14.925,
+      "sampleRateHz": 96000,
+      "channels": 2,
+      "bitrateKbps": 78,
+      "presetMappings": [
+        {
+          "presetId": "preset-trombone",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Trombone recording used to compare brass-lip-reed tone, slide instrument resonance, and player articulation."
+        },
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "approximation",
+          "notes": "Large flared brass instrument audio provides a useful comparison for the generic exponential horn shape."
+        }
+      ],
+      "source": {
+        "title": "Trombone_FlutterTongue.ogg",
+        "pageUrl": "https://archive.org/details/Trombone_201711",
+        "downloadUrl": "https://archive.org/download/Trombone_201711/Trombone_Anonymous%2FTrombone_FlutterTongue.ogg",
+        "sourceName": "Internet Archive",
+        "creator": "Shayne Ragg",
+        "license": "Public Domain Mark 1.0",
+        "attribution": "Shayne Ragg via Internet Archive",
+        "usageTerms": "Internet Archive metadata marks the item with Public Domain Mark 1.0."
+      },
+      "classification": {
+        "family": "brass wind instrument",
+        "mechanism": "lip-reed trombone with flutter-tongue excitation",
+        "manufacturer": "Unknown",
+        "model": "trombone",
+        "variant": "flutter tongue"
+      },
+      "recordingContext": {
+        "environment": "Extended-technique trombone sample",
+        "microphoneOrEnvironment": "Archive instrument sample set; microphone and room not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Flutter-tongue trombone sample adds rapid amplitude and spectral modulation.",
+        "Useful for checking whether analysis can distinguish instrument geometry from player technique."
+      ]
+    },
+    {
+      "id": "wind-instrument-trombone-multiphonics-archive",
+      "hornType": "wind-instrument",
+      "displayName": "Trombone Multiphonics",
+      "file": "wind-instrument/wind-instrument-trombone-multiphonics-archive.ogg",
+      "format": "ogg",
+      "durationSeconds": 55.487,
+      "sampleRateHz": 96000,
+      "channels": 2,
+      "bitrateKbps": 73,
+      "presetMappings": [
+        {
+          "presetId": "preset-trombone",
+          "matchType": "same-family",
+          "confidence": "sourced",
+          "notes": "Trombone recording used to compare brass-lip-reed tone, slide instrument resonance, and player articulation."
+        },
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "approximation",
+          "notes": "Large flared brass instrument audio provides a useful comparison for the generic exponential horn shape."
+        }
+      ],
+      "source": {
+        "title": "Trombone_Multiphonics.ogg",
+        "pageUrl": "https://archive.org/details/Trombone_201711",
+        "downloadUrl": "https://archive.org/download/Trombone_201711/Trombone_Anonymous%2FTrombone_Multiphonics.ogg",
+        "sourceName": "Internet Archive",
+        "creator": "Shayne Ragg",
+        "license": "Public Domain Mark 1.0",
+        "attribution": "Shayne Ragg via Internet Archive",
+        "usageTerms": "Internet Archive metadata marks the item with Public Domain Mark 1.0."
+      },
+      "classification": {
+        "family": "brass wind instrument",
+        "mechanism": "lip-reed trombone with multiphonic excitation",
+        "manufacturer": "Unknown",
+        "model": "trombone",
+        "variant": "multiphonics"
+      },
+      "recordingContext": {
+        "environment": "Extended-technique trombone sample",
+        "microphoneOrEnvironment": "Archive instrument sample set; microphone and room not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Multiphonics sample provides a complex low-brass spectrum for stress-testing analysis.",
+        "Useful for contrasting nonlinear player excitation with normal trombone blowing."
+      ]
+    },
+    {
+      "id": "rocket-nozzle-far-rumble-nasa",
+      "hornType": "rocket-nozzle",
+      "displayName": "NASA Launch Sound Far Rumble",
+      "file": "rocket-nozzle/rocket-nozzle-far-rumble-nasa.ogg",
+      "format": "ogg",
+      "durationSeconds": 24.16,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 96,
+      "presetMappings": [
+        {
+          "presetId": "preset-rocket-nozzle",
+          "matchType": "acoustic-analog",
+          "confidence": "sourced",
+          "notes": "NASA launch rumble is an acoustic analog for high-energy nozzle exhaust and low-frequency radiation."
+        }
+      ],
+      "source": {
+        "title": "Launch-Sound_Far-Rumble.ogg",
+        "pageUrl": "https://archive.org/details/NasaAudioHighlightReels",
+        "downloadUrl": "https://archive.org/download/NasaAudioHighlightReels/Launch-Sound_Far-Rumble.ogg",
+        "sourceName": "NASA / Internet Archive",
+        "creator": "NASA",
+        "license": "NASA media usage terms",
+        "attribution": "NASA Audio Highlight Reels via Internet Archive",
+        "usageTerms": "NASA historical sound clips are provided for public use; follow NASA media usage guidelines for attribution and branding."
+      },
+      "classification": {
+        "family": "rocket launch acoustic recording",
+        "mechanism": "high-energy exhaust plume noise and low-frequency rumble",
+        "manufacturer": "NASA",
+        "model": "far-field launch rumble"
+      },
+      "recordingContext": {
+        "environment": "Far-field rocket launch audio",
+        "microphoneOrEnvironment": "NASA archival launch recording with distance and atmospheric propagation",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Far-rumble launch sample emphasizes low-frequency energy relevant to nozzle-like sources.",
+        "Useful as a real-world acoustic analog rather than a literal small horn recording."
+      ]
+    },
+    {
+      "id": "rocket-nozzle-delta-2-launch-nasa",
+      "hornType": "rocket-nozzle",
+      "displayName": "NASA Delta II Launch",
+      "file": "rocket-nozzle/rocket-nozzle-delta-2-launch-nasa.ogg",
+      "format": "ogg",
+      "durationSeconds": 87.347,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "bitrateKbps": 96,
+      "presetMappings": [
+        {
+          "presetId": "preset-rocket-nozzle",
+          "matchType": "acoustic-analog",
+          "confidence": "sourced",
+          "notes": "Delta II launch audio provides another rocket exhaust acoustic analog with different distance and microphone response."
+        }
+      ],
+      "source": {
+        "title": "Launch-Sound_Delta-2-Launch.ogg",
+        "pageUrl": "https://archive.org/details/NasaAudioHighlightReels",
+        "downloadUrl": "https://archive.org/download/NasaAudioHighlightReels/Launch-Sound_Delta-2-Launch.ogg",
+        "sourceName": "NASA / Internet Archive",
+        "creator": "NASA",
+        "license": "NASA media usage terms",
+        "attribution": "NASA Audio Highlight Reels via Internet Archive",
+        "usageTerms": "NASA historical sound clips are provided for public use; follow NASA media usage guidelines for attribution and branding."
+      },
+      "classification": {
+        "family": "rocket launch acoustic recording",
+        "mechanism": "rocket exhaust plume noise and launch-pad reflections",
+        "manufacturer": "NASA / Delta launch vehicle program",
+        "model": "Delta II launch recording"
+      },
+      "recordingContext": {
+        "environment": "Rocket launch audio",
+        "microphoneOrEnvironment": "NASA archival launch recording with launch-pad ambience and range propagation",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Delta II launch sample provides a denser launch-noise spectrum than the far-rumble clip.",
+        "Useful for comparing broadband exhaust noise with sustained horn and siren tones."
+      ]
+    },
+    {
+      "id": "generic-horn-fog-horn-sound-effects-2",
+      "hornType": "generic-horn",
+      "displayName": "Fog Horn Sound Effect",
+      "file": "generic-horn/generic-horn-fog-horn-sound-effects-2.mp3",
+      "format": "mp3",
+      "durationSeconds": 2.534,
+      "sampleRateHz": 24000,
+      "channels": 2,
+      "bitrateKbps": 70,
+      "presetMappings": [
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "sourced",
+          "notes": "Generic horn or foghorn recording used as an acoustic analog for the exponential horn preset."
+        }
+      ],
+      "source": {
+        "title": "Fog_Horn.mp3",
+        "pageUrl": "https://archive.org/details/Sound_Effects_2",
+        "downloadUrl": "https://archive.org/download/Sound_Effects_2/Fog_Horn.mp3",
+        "sourceName": "Internet Archive",
+        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
+        "license": "Not specified by Internet Archive item metadata",
+        "attribution": "Sound Effects 2 via Internet Archive",
+        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+      },
+      "classification": {
+        "family": "generic acoustic horn",
+        "mechanism": "low-pitched horn or foghorn resonator",
+        "manufacturer": "Unknown",
+        "model": "fog horn sound effect"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library clip",
+        "microphoneOrEnvironment": "Processed or library recording; original microphone and environment not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Fog horn clip supplies a low, simple horn tone for the generic horn preset.",
+        "Useful for comparing broad horn resonance without train-horn chord complexity."
+      ],
+      "warnings": [
+        "Sound Effects 2 item metadata does not identify the original horn model or recording location."
+      ]
+    },
+    {
+      "id": "generic-horn-ship-horns-sound-effects-2",
+      "hornType": "generic-horn",
+      "displayName": "Ship Horns Sound Effect",
+      "file": "generic-horn/generic-horn-ship-horns-sound-effects-2.ogg",
+      "format": "ogg",
+      "durationSeconds": 8.669,
+      "sampleRateHz": 22255,
+      "channels": 2,
+      "bitrateKbps": 56,
+      "presetMappings": [
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "sourced",
+          "notes": "Generic horn or foghorn recording used as an acoustic analog for the exponential horn preset."
+        }
+      ],
+      "source": {
+        "title": "Ship Horns.ogg",
+        "pageUrl": "https://archive.org/details/Sound_Effects_2",
+        "downloadUrl": "https://archive.org/download/Sound_Effects_2/Ship%20Horns.ogg",
+        "sourceName": "Internet Archive",
+        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
+        "license": "Not specified by Internet Archive item metadata",
+        "attribution": "Sound Effects 2 via Internet Archive",
+        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+      },
+      "classification": {
+        "family": "generic acoustic horn",
+        "mechanism": "large ship horn or marine air horn",
+        "manufacturer": "Unknown",
+        "model": "ship horns sound effect"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library clip",
+        "microphoneOrEnvironment": "Processed or library recording; original microphone and environment not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Ship horn clip adds a large-horn acoustic analog with slower envelope behavior.",
+        "Useful for contrasting marine horn tone with train and foghorn references."
+      ],
+      "warnings": [
+        "Sound Effects 2 item metadata does not identify the original horn model or recording location."
+      ]
+    },
+    {
+      "id": "generic-horn-horn-9-sound-effects-2",
+      "hornType": "generic-horn",
+      "displayName": "Horn 9 Sound Effect",
+      "file": "generic-horn/generic-horn-horn-9-sound-effects-2.ogg",
+      "format": "ogg",
+      "durationSeconds": 2.352,
+      "sampleRateHz": 22255,
+      "channels": 2,
+      "bitrateKbps": 56,
+      "presetMappings": [
+        {
+          "presetId": "preset-cone",
+          "matchType": "acoustic-analog",
+          "confidence": "sourced",
+          "notes": "Generic horn or foghorn recording used as an acoustic analog for the exponential horn preset."
+        }
+      ],
+      "source": {
+        "title": "Horn 9.ogg",
+        "pageUrl": "https://archive.org/details/Sound_Effects_2",
+        "downloadUrl": "https://archive.org/download/Sound_Effects_2/Horn%209.ogg",
+        "sourceName": "Internet Archive",
+        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
+        "license": "Not specified by Internet Archive item metadata",
+        "attribution": "Sound Effects 2 via Internet Archive",
+        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+      },
+      "classification": {
+        "family": "generic acoustic horn",
+        "mechanism": "short horn tone",
+        "manufacturer": "Unknown",
+        "model": "horn 9 sound effect"
+      },
+      "recordingContext": {
+        "environment": "Sound-effects library clip",
+        "microphoneOrEnvironment": "Processed or library recording; original microphone and environment not specified",
+        "isSynthesized": false,
+        "isExcerpt": false
+      },
+      "analysisNotes": [
+        "Short generic horn clip provides a compact onset-and-decay reference.",
+        "Useful for quick envelope checks against longer horn recordings."
+      ],
+      "warnings": [
+        "Sound Effects 2 item metadata does not identify the original horn model or recording location."
+      ]
+    }
+  ]
+}
