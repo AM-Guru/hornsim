@@ -1,6 +1,6 @@
 /// <reference types="node" />
 
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { presetDesigns } from "../presets/presets";
@@ -70,12 +70,21 @@ interface CalibrationSample {
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const sampleRoot = join(repoRoot, "public", "calibration-samples");
 const indexPath = join(sampleRoot, "index.json");
+const thirdPartyNoticesPath = join(repoRoot, "THIRD_PARTY_NOTICES.md");
 const validHornTypes: HornType[] = ["train-horn", "siren", "steam-whistle", "wind-instrument", "vuvuzela", "rocket-nozzle", "generic-horn"];
 const validMatchTypes: MatchType[] = ["exact-model", "same-family", "same-mechanism", "environment-variant", "acoustic-analog"];
 const presetIds = new Set(presetDesigns.map((preset) => preset.id));
 
 function readIndex(): CalibrationSampleIndex {
   return JSON.parse(readFileSync(indexPath, "utf8")) as CalibrationSampleIndex;
+}
+
+function listMediaFiles(directory: string, prefix = ""): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) return listMediaFiles(join(directory, entry.name), relativePath);
+    return /\.(?:mp3|ogg|wav|m4a)$/.test(entry.name) ? [relativePath] : [];
+  });
 }
 
 describe("preset-linked calibration sample library", () => {
@@ -156,6 +165,7 @@ describe("preset-linked calibration sample library", () => {
       expect(sample.source.sourceName.trim()).not.toBe("");
       expect(sample.source.creator.trim()).not.toBe("");
       expect(sample.source.license.trim()).not.toBe("");
+      expect(sample.source.license).not.toMatch(/not specified|unknown/i);
       expect(sample.source.attribution.trim()).not.toBe("");
       expect(sample.source.usageTerms.trim()).not.toBe("");
 
@@ -169,6 +179,14 @@ describe("preset-linked calibration sample library", () => {
       expect(typeof sample.recordingContext.isExcerpt).toBe("boolean");
       expect(sample.analysisNotes.length).toBeGreaterThan(0);
       expect(sample.analysisNotes.every((note) => note.trim().length > 10)).toBe(true);
+    }
+  });
+
+  it("preserves a third-party notice for every bundled recording", () => {
+    const notices = readFileSync(thirdPartyNoticesPath, "utf8");
+
+    for (const file of listMediaFiles(sampleRoot)) {
+      expect(notices, `${file} should be listed in THIRD_PARTY_NOTICES.md`).toContain(`\`${file}\``);
     }
   });
 });

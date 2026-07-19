@@ -1,7 +1,13 @@
 {
   "name": "hornsim",
   "version": "0.1.0",
+  "description": "Browser-based acoustic horn simulator and editor",
   "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AM-Guru/hornsim.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",

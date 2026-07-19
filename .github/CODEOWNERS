@@ -1,0 +1,12 @@
+# All changes require review by the repository owner.
+* @kalanihelekunihi
+
+# Keep repository-policy and third-party-asset boundaries explicit even though
+# the global rule applies.
+/.github/CODEOWNERS @kalanihelekunihi
+/LICENSE @kalanihelekunihi
+/THIRD_PARTY_NOTICES.md @kalanihelekunihi
+/public/calibration-samples/** @kalanihelekunihi
+/scripts/** @kalanihelekunihi
+/package.json @kalanihelekunihi
+/package-lock.json @kalanihelekunihi

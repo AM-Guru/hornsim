@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-06",
+  "generatedAt": "2026-07-19",
   "samples": [
     {
       "id": "train-horn-nathan-k5la-commons",
@@ -1176,10 +1176,10 @@
         "pageUrl": "https://archive.org/details/Sound_Effects_2",
         "downloadUrl": "https://archive.org/download/Sound_Effects_2/air%20raid%20siren.mp3",
         "sourceName": "Internet Archive",
-        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
-        "license": "Not specified by Internet Archive item metadata",
-        "attribution": "Sound Effects 2 via Internet Archive",
-        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+        "creator": "Wayzata Technology",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Sounds Effects 2 by Wayzata Technology via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
       },
       "classification": {
         "family": "air-raid warning siren sound effect",
@@ -1236,10 +1236,10 @@
         "pageUrl": "https://archive.org/details/Sound_Effects_2",
         "downloadUrl": "https://archive.org/download/Sound_Effects_2/air%20raid%20siren%202.ogg",
         "sourceName": "Internet Archive",
-        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
-        "license": "Not specified by Internet Archive item metadata",
-        "attribution": "Sound Effects 2 via Internet Archive",
-        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+        "creator": "Wayzata Technology",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Sounds Effects 2 by Wayzata Technology via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
       },
       "classification": {
         "family": "air-raid warning siren sound effect",
@@ -1875,10 +1875,10 @@
         "pageUrl": "https://archive.org/details/Sound_Effects_2",
         "downloadUrl": "https://archive.org/download/Sound_Effects_2/Fog_Horn.mp3",
         "sourceName": "Internet Archive",
-        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
-        "license": "Not specified by Internet Archive item metadata",
-        "attribution": "Sound Effects 2 via Internet Archive",
-        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+        "creator": "Wayzata Technology",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Sounds Effects 2 by Wayzata Technology via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
       },
       "classification": {
         "family": "generic acoustic horn",
@@ -1923,10 +1923,10 @@
         "pageUrl": "https://archive.org/details/Sound_Effects_2",
         "downloadUrl": "https://archive.org/download/Sound_Effects_2/Ship%20Horns.ogg",
         "sourceName": "Internet Archive",
-        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
-        "license": "Not specified by Internet Archive item metadata",
-        "attribution": "Sound Effects 2 via Internet Archive",
-        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+        "creator": "Wayzata Technology",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Sounds Effects 2 by Wayzata Technology via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
       },
       "classification": {
         "family": "generic acoustic horn",
@@ -1971,10 +1971,10 @@
         "pageUrl": "https://archive.org/details/Sound_Effects_2",
         "downloadUrl": "https://archive.org/download/Sound_Effects_2/Horn%209.ogg",
         "sourceName": "Internet Archive",
-        "creator": "Sound Effects 2 collection contributor not specified in item metadata",
-        "license": "Not specified by Internet Archive item metadata",
-        "attribution": "Sound Effects 2 via Internet Archive",
-        "usageTerms": "Internet Archive item metadata did not specify a license; keep attribution and verify before redistribution outside this educational project."
+        "creator": "Wayzata Technology",
+        "license": "CC0 1.0 Universal",
+        "attribution": "Sounds Effects 2 by Wayzata Technology via Internet Archive",
+        "usageTerms": "Internet Archive metadata lists the item under Creative Commons CC0 1.0 Universal."
       },
       "classification": {
         "family": "generic acoustic horn",
