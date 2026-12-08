@@ -2,6 +2,7 @@ import type { AcousticDesign, GrimeSettings } from "./types";
 import { enumerateEmitterOutletPaths } from "./topology";
 import { isMovingPartKind, isReciprocatingPartKind, isRotaryPartKind, resolveMechanicalParts } from "./mechanicalParts";
 import { hasCalibrationDataset } from "../physics/calibrationDatasets";
+import { SOUND_GENERATOR_KINDS } from "./generators";
 
 export function validateDesign(design: AcousticDesign): string[] {
   const warnings: string[] = [];
@@ -166,6 +167,21 @@ export function validateDesign(design: AcousticDesign): string[] {
   const datasetBlend = design.solverSettings.calibration.datasetBlend;
   if (datasetBlend !== undefined && (datasetBlend < 0 || datasetBlend > 1)) {
     warnings.push("Calibration dataset blend must be between 0 and 1.");
+  }
+
+  for (const segment of design.segments) {
+    for (const hole of segment.toneHoles ?? []) {
+      if (!(hole.radiusMeters > 0)) warnings.push(`Tone hole ${hole.id} on segment ${segment.id} must have a radius greater than 0 m.`);
+      if (!(hole.positionMeters >= 0 && hole.positionMeters <= segment.lengthMeters)) {
+        warnings.push(`Tone hole ${hole.id} must lie within segment ${segment.id}.`);
+      }
+    }
+  }
+  for (const generator of design.generators ?? []) {
+    if (!SOUND_GENERATOR_KINDS.includes(generator.kind)) warnings.push(`Sound generator ${generator.id} has an unknown mechanism ${String(generator.kind)}.`);
+    if (!(Number.isFinite(generator.supplyPressurePa) && generator.supplyPressurePa >= 0)) {
+      warnings.push(`Sound generator ${generator.id} supply pressure must be 0 Pa or greater.`);
+    }
   }
 
   if (design.presetMetadata) validatePresetMetadata(design.presetMetadata, warnings);

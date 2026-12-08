@@ -11,6 +11,10 @@ import type {
   MechanicalPartKind,
   SceneSettings,
   SirenRotor,
+  SoundGenerator,
+  SoundGeneratorKind,
+  SynthesisEngine,
+  ToneHole,
   SolverSettings,
   Timeline,
   TimelineKeyframe,
@@ -20,6 +24,9 @@ import type {
   ValveKind,
   VectorSurface
 } from "../model/types";
+import { voicePresetPhysically } from "../presets/voicing";
+import { createSoundGenerator, getNextGeneratorIndex, resolveGenerators, withKindDefaults } from "../model/generators";
+import { tuneGeneratorToFrequency, type TuningResult } from "../physics/engine/tuning";
 import { applySealDesign, createDefaultBypass, createValveComponentLayer, setValvePressed, type ValveSealDesign } from "../model/valves";
 import { createMechanicalPart, getNextPartIndex, resolveMechanicalParts, setPartPressed } from "../model/mechanicalParts";
 import { parseDesignJson, serializeDesignJson } from "../io/designSerialization";
@@ -41,7 +48,7 @@ function cloneDesign(design: AcousticDesign): AcousticDesign {
 }
 
 export function useHornSim() {
-  const [design, setDesign] = useState<AcousticDesign>(() => cloneDesign(presetDesigns[0]));
+  const [design, setDesign] = useState<AcousticDesign>(() => cloneDesign(voicePresetPhysically(presetDesigns[0])));
   const [selectedSegmentId, setSelectedSegmentId] = useState(design.segments[0]?.id ?? "");
   const [simulationStatus, setSimulationStatus] = useState<"idle" | "running" | "complete" | "error">("idle");
   const [simulationError, setSimulationError] = useState("");
@@ -65,7 +72,7 @@ export function useHornSim() {
   function loadPreset(presetId: string) {
     const preset = presetDesigns.find((candidate) => candidate.id === presetId);
     if (!preset) return;
-    applyDesign(cloneDesign(preset));
+    applyDesign(cloneDesign(voicePresetPhysically(preset)));
   }
 
   function saveCurrentProject(name: string) {
@@ -370,6 +377,89 @@ export function useHornSim() {
     setImportError("");
   }
 
+  // Generators inferred for older designs become explicit on first edit.
+  function editGenerators(edit: (generators: SoundGenerator[], current: AcousticDesign) => SoundGenerator[]) {
+    setDesign((current) => ({ ...current, generators: edit(resolveGenerators(current), current) }));
+  }
+
+  function addGenerator(kind: SoundGeneratorKind) {
+    editGenerators((generators, current) => {
+      const segmentId = selectedSegmentId && current.segments.some((segment) => segment.id === selectedSegmentId) ? selectedSegmentId : current.segments[0]?.id;
+      if (!segmentId) return generators;
+      const emitterId = current.emitters.find((emitter) => emitter.enabled)?.id ?? current.emitters[0]?.id;
+      return [...generators, createSoundGenerator(kind, segmentId, getNextGeneratorIndex(generators), emitterId)];
+    });
+  }
+
+  function updateGenerator(generatorId: string, patch: Partial<SoundGenerator>) {
+    editGenerators((generators) => generators.map((generator) => (generator.id === generatorId ? withKindDefaults({ ...generator, ...patch }) : generator)));
+  }
+
+  function setGeneratorKind(generatorId: string, kind: SoundGeneratorKind) {
+    editGenerators((generators) =>
+      generators.map((generator) => {
+        if (generator.id !== generatorId || generator.kind === kind) return generator;
+        const fresh = createSoundGenerator(kind, generator.segmentId, 1, generator.emitterId);
+        return { ...fresh, id: generator.id, label: generator.label, enabled: generator.enabled };
+      })
+    );
+  }
+
+  function removeGenerator(generatorId: string) {
+    editGenerators((generators) => generators.filter((generator) => generator.id !== generatorId));
+  }
+
+  function setSynthesisEngine(engine: SynthesisEngine) {
+    setDesign((current) => ({ ...current, synthesis: { ...current.synthesis, engine } }));
+  }
+
+  // Trim the generator's bell or pipe so it sounds the requested frequency.
+  function tuneGenerator(generatorId: string, targetHz: number): TuningResult | null {
+    const explicit = { ...design, generators: resolveGenerators(design) };
+    const tuned = tuneGeneratorToFrequency(explicit, generatorId, targetHz);
+    if (tuned) setDesign(tuned.design);
+    return tuned;
+  }
+
+  function editToneHoles(segmentId: string, edit: (holes: ToneHole[], segment: AcousticSegment) => ToneHole[]) {
+    setDesign((current) => ({
+      ...current,
+      segments: current.segments.map((segment) => (segment.id === segmentId ? { ...segment, toneHoles: edit(segment.toneHoles ?? [], segment) } : segment))
+    }));
+  }
+
+  function addToneHole(segmentId: string) {
+    editToneHoles(segmentId, (holes, segment) => {
+      const index = Math.max(0, ...holes.map((hole) => Number(/(\d+)$/.exec(hole.id)?.[1] ?? 0))) + 1;
+      const radius = Math.min(segment.inletRadiusMeters, segment.outletRadiusMeters) * 0.6;
+      return [
+        ...holes,
+        { id: `hole-${index}`, label: `Hole ${index}`, positionMeters: segment.lengthMeters * Math.min(0.9, 0.4 + 0.1 * holes.length), radiusMeters: radius, chimneyMeters: 0.003, open: true, keyBinding: String(index % 10), pressed: false }
+      ];
+    });
+  }
+
+  function updateToneHole(segmentId: string, holeId: string, patch: Partial<ToneHole>) {
+    editToneHoles(segmentId, (holes) => holes.map((hole) => (hole.id === holeId ? { ...hole, ...patch } : hole)));
+  }
+
+  function removeToneHole(segmentId: string, holeId: string) {
+    editToneHoles(segmentId, (holes) => holes.filter((hole) => hole.id !== holeId));
+  }
+
+  // Tone-hole keys act like fingers: holding the key flips the hole's state.
+  const triggerToneHoleKey = useCallback((key: string, pressed: boolean) => {
+    setDesign((current) => {
+      let changed = false;
+      const segments = current.segments.map((segment) => {
+        if (!segment.toneHoles?.some((hole) => hole.keyBinding === key && hole.pressed !== pressed)) return segment;
+        changed = true;
+        return { ...segment, toneHoles: segment.toneHoles.map((hole) => (hole.keyBinding === key ? { ...hole, pressed } : hole)) };
+      });
+      return changed ? { ...current, segments } : current;
+    });
+  }, []);
+
   function exportDesignJson() {
     return serializeDesignJson(design);
   }
@@ -511,6 +601,16 @@ export function useHornSim() {
     triggerValveKey,
     triggerEmitterKey,
     triggerPartKey,
+    addGenerator,
+    updateGenerator,
+    setGeneratorKind,
+    removeGenerator,
+    setSynthesisEngine,
+    tuneGenerator,
+    addToneHole,
+    updateToneHole,
+    removeToneHole,
+    triggerToneHoleKey,
     runSimulation
   };
 }

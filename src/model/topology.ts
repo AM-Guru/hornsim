@@ -20,7 +20,7 @@ export function enumerateEmitterOutletPaths(design: AcousticDesign): AcousticPat
     segmentsByFrom.set(segment.fromNodeId, list);
   }
 
-  const outletIds = new Set(design.nodes.filter((node) => node.role === "outlet").map((node) => node.id));
+  const outletIds = new Set(design.nodes.filter((node) => node.role === "outlet" || node.role === "cap").map((node) => node.id));
   const startIds = design.emitters.map((emitter) => emitter.nodeId);
   const paths: AcousticPath[] = [];
 

@@ -86,8 +86,8 @@ describe("preset designs", () => {
     expect(siren?.name).toContain("Siren");
     expect(siren?.timeline.sirenRotors[0]).toMatchObject({
       segmentId: "seg-main",
-      ports: 12,
-      blades: 12,
+      ports: 8,
+      blades: 8,
       keyBinding: "R"
     });
     expect(siren?.timeline.tracks.map((track) => track.targetType)).toEqual(

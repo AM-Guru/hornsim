@@ -235,6 +235,8 @@ test("plays a held horn chord while the play preview button is pressed", async (
     };
   });
   await page.goto("/");
+  // This test covers the modal (oscillator) voice; the physical model runs in a worklet.
+  await page.getByLabel("Sound engine").selectOption("modal");
 
   const button = page.getByRole("button", { name: "Play preview (tap toggles, hold sustains)" });
   await expect(button).toBeVisible();
@@ -279,6 +281,8 @@ test("voices the trumpet as one phase-locked periodic-wave oscillator", async ({
   });
   await page.goto("/");
   await loadPreset(page, "Trumpet", /Bb trumpet \(piston valves\)/);
+  // This test covers the modal (oscillator) voice; the physical model runs in a worklet.
+  await page.getByLabel("Sound engine").selectOption("modal");
 
   const button = page.getByRole("button", { name: "Play preview (tap toggles, hold sustains)" });
   const box = await button.boundingBox();

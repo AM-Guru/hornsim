@@ -48,6 +48,12 @@
           "matchType": "same-family",
           "confidence": "engineering-estimate",
           "notes": "Nathan AirChime K-series sample used as a family reference where exact K3H field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k5h",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Same horn family and bell design; this preset's chord differs in one or more bells."
         }
       ],
       "source": {
@@ -123,6 +129,12 @@
           "matchType": "same-family",
           "confidence": "engineering-estimate",
           "notes": "Nathan AirChime K-series sample used as a family reference where exact K3H field audio is unavailable."
+        },
+        {
+          "presetId": "preset-nathan-k5h",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Same horn family and bell design; this preset's chord differs in one or more bells."
         }
       ],
       "source": {
@@ -181,6 +193,18 @@
           "matchType": "same-family",
           "confidence": "sourced",
           "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-nathan-p5a",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Same horn family and bell design; this preset's chord differs in one or more bells."
+        },
+        {
+          "presetId": "preset-nathan-p3",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Same horn family and bell design; this preset's chord differs in one or more bells."
         }
       ],
       "source": {
@@ -238,6 +262,18 @@
           "matchType": "same-family",
           "confidence": "sourced",
           "notes": "Locomotive air-horn recording for broad comparison with the generic train horn preset."
+        },
+        {
+          "presetId": "preset-nathan-p5a",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Same horn family and bell design; this preset's chord differs in one or more bells."
+        },
+        {
+          "presetId": "preset-nathan-p3",
+          "matchType": "same-family",
+          "confidence": "engineering-estimate",
+          "notes": "Same horn family and bell design; this preset's chord differs in one or more bells."
         }
       ],
       "source": {

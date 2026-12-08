@@ -172,6 +172,13 @@ export class AirflowAudioEngine {
     return this.masterOut;
   }
 
+  // The context and output bus, for other sound sources (the physical-model
+  // worklet) that should be heard and analysed alongside these voices.
+  getOutputHost(): { context: AudioContextLike; output: GainNodeLike } {
+    const audioContext = this.getAudioContext();
+    return { context: audioContext, output: this.getMasterOut(audioContext) };
+  }
+
   // Latest output spectrum (byte-scaled dB per bin). Returns null until audio
   // has started at least once.
   getSpectrumFrame(target: Uint8Array): { sampleRate: number; binCount: number } | null {

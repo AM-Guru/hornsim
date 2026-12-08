@@ -2680,3 +2680,130 @@ input[type="range"]::-moz-range-thumb {
   bottom: 0;
   transform: translateX(-50%);
 }
+
+/* Sound generators (physical model) */
+.generator-panel .generator-card,
+.generator-panel .tone-hole {
+  margin: 0 0 12px;
+  padding: 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.generator-panel legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.generator-panel input[type="range"] {
+  width: 100%;
+}
+
+.generator-readout dl {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+.generator-readout dl > div {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 6px;
+}
+
+.generator-readout dt {
+  color: var(--muted);
+}
+
+.generator-readout dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.impedance-curve {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-bottom: 8px;
+  color: var(--accent-bright);
+}
+
+.impedance-marker {
+  stroke: var(--coral);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+
+.generator-tune,
+.generator-add,
+.tone-holes {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tone-holes h3 {
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.generator-summary {
+  font-weight: 600;
+}
+
+.reference-match {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+}
+
+.reference-match h3,
+.reference-match p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.reference-match-scroll {
+  overflow-x: auto;
+}
+
+.reference-match table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reference-match caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+
+.reference-match th,
+.reference-match td {
+  padding: 2px 5px 2px 0;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.timeline-pattern {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(200px, 1fr) auto;
+  gap: 6px 10px;
+  align-items: end;
+}
+
+.timeline-pattern p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type {
   AcousticDesign,
   ControlCurve,
@@ -8,6 +9,8 @@ import type {
   TimelineTrack
 } from "../model/types";
 import { evaluateTimeline } from "../model/timeline";
+
+import { applySignalPattern, signalPatternsFor, type SignalPatternId } from "../model/signalPatterns";
 
 interface Props {
   design: AcousticDesign;
@@ -33,6 +36,17 @@ export function TimelineEditor({
   const timeline = design.timeline;
   const evaluation = evaluateTimeline(design, timeline.currentTimeSeconds);
   const firstRotorFrequency = Object.values(evaluation.sirenRotorFrequenciesHz)[0] ?? 0;
+  const patterns = signalPatternsFor(design);
+  const [patternId, setPatternId] = useState<SignalPatternId>("grade-crossing");
+  const [patternMessage, setPatternMessage] = useState("");
+  const pattern = patterns.find((candidate) => candidate.id === patternId) ?? patterns[0];
+
+  function applyPattern() {
+    const patch = pattern ? applySignalPattern(design, pattern.id) : null;
+    if (!patch) return;
+    onTimelineChange(patch);
+    setPatternMessage(`${pattern.label} written to the timeline (${patch.durationSeconds} s). Play or export a WAV to hear it.`);
+  }
 
   function addKeyframe(track: TimelineTrack) {
     const value = evaluation.trackValues[track.id] ?? track.keyframes.at(-1)?.value ?? 0;
@@ -76,6 +90,17 @@ export function TimelineEditor({
           />
           Loop playback
         </label>
+        <div className="timeline-pattern">
+          <label>
+            Signal pattern
+            <select value={pattern?.id ?? ""} onChange={(event) => setPatternId(event.target.value as SignalPatternId)}>
+              {patterns.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.label}</option>)}
+            </select>
+          </label>
+          <button type="button" onClick={applyPattern}>Apply pattern</button>
+          <p>{pattern?.description}</p>
+          {patternMessage && <p role="status">{patternMessage}</p>}
+        </div>
         <div className="timeline-summary" aria-live="polite">
           <span>Rotor pass frequency {firstRotorFrequency.toFixed(1)} Hz</span>
           <span>

@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useHornSim } from "./app/useHornSim";
 import { AirflowAudioEngine, createSustainedAirflowPlan } from "./audio/airflow";
 import { createPreviewPlan } from "./audio/synthesis";
-import { createWavBlob } from "./audio/wav";
+import { createWavBlob, encodeWav } from "./audio/wav";
+import { PhysicalAudioEngine, type PhysicalAudioHost } from "./audio/physicalEngine";
+import { GeneratorPanel } from "./components/GeneratorPanel";
+import { usePhysicalAnalysis } from "./app/usePhysicalAnalysis";
+import { resolveGenerators, resolveSynthesisEngine } from "./model/generators";
+import { renderDesign } from "./physics/engine/render";
 import { runAcousticSimulation } from "./physics/solver";
 import { AppShell } from "./components/AppShell";
 import { AssemblyTools } from "./components/AssemblyTools";
@@ -23,6 +28,7 @@ import { SolverControls } from "./components/SolverControls";
 import { ValveControls } from "./components/ValveControls";
 import { WorkArea } from "./components/WorkArea";
 import { resolveMechanicalParts } from "./model/mechanicalParts";
+import { findRealWorldReference, matchReference, modelTonesHz } from "./physics/realWorldReferences";
 
 type ActiveModal = "presets" | "atmosphere" | "materials" | null;
 
@@ -35,7 +41,28 @@ export default function App() {
   const selectedMaterial = hornSim.design.materials.find((material) => material.id === hornSim.selectedSegment?.materialId);
   const editingSegment = editingSegmentId ? hornSim.design.segments.find((segment) => segment.id === editingSegmentId) : undefined;
 
+  const physicalEngineRef = useRef<PhysicalAudioEngine | null>(null);
+  const [physicalUnavailable, setPhysicalUnavailable] = useState(false);
+  const synthesisEngine = resolveSynthesisEngine(hornSim.design);
+  const usePhysical = synthesisEngine === "physical" && !physicalUnavailable;
+  const physicalAnalysis = usePhysicalAnalysis(hornSim.design);
+  const reference = findRealWorldReference(hornSim.design);
+  const referenceMatch = reference && physicalAnalysis.result
+    ? { reference, rows: matchReference(reference, modelTonesHz(hornSim.design, physicalAnalysis.result, reference.compare)) }
+    : null;
+  const designRef = useRef(hornSim.design);
+  designRef.current = hornSim.design;
+
   function handleExportWav() {
+    if (synthesisEngine === "physical") {
+      try {
+        const render = renderDesign(hornSim.design, { sampleRate: 44100, seconds: 4 });
+        downloadBlob(new Blob([encodeWav(render.pcm, render.sampleRate)], { type: "audio/wav" }), "hornsim-preview.wav");
+        return;
+      } catch {
+        // Fall through to the modal preview if the physical model cannot solve this design.
+      }
+    }
     const result = runAcousticSimulation(hornSim.design);
     downloadBlob(createWavBlob(createPreviewPlan(result, hornSim.design), 44100), "hornsim-preview.wav");
   }
@@ -48,19 +75,58 @@ export default function App() {
     return airflowEngineRef.current;
   }, []);
 
-  const handlePreviewStart = useCallback(() => {
+  const getPhysicalEngine = useCallback(() => {
+    if (physicalEngineRef.current) return physicalEngineRef.current;
     const airflowEngine = getAirflowEngine();
-    const emitter = hornSim.design.emitters.find((candidate) => candidate.enabled) ?? hornSim.design.emitters[0];
-    if (!airflowEngine || !emitter) return;
+    if (!airflowEngine) return null;
+    physicalEngineRef.current = new PhysicalAudioEngine(() => airflowEngine.getOutputHost() as unknown as PhysicalAudioHost);
+    return physicalEngineRef.current;
+  }, [getAirflowEngine]);
+
+  const startModalVoice = useCallback((voiceId: string, emitterId: string) => {
+    const airflowEngine = getAirflowEngine();
+    if (!airflowEngine) return;
     // Solve the current design now so edits (bore shape, backend, material,
     // airflow) are reflected without requiring a manual Run.
-    const result = runAcousticSimulation(hornSim.design);
-    airflowEngine.start("preview", createSustainedAirflowPlan(result, hornSim.design, emitter.id));
-  }, [getAirflowEngine, hornSim.design]);
+    const design = designRef.current;
+    const result = runAcousticSimulation(design);
+    airflowEngine.start(voiceId, createSustainedAirflowPlan(result, design, emitterId));
+  }, [getAirflowEngine]);
+
+  // Open the air: the physical model when it can run, the modal voice otherwise.
+  const startVoice = useCallback((voiceId: string, gateGroup: string, emitterId: string) => {
+    const physicalEngine = usePhysical ? getPhysicalEngine() : null;
+    if (!physicalEngine) {
+      startModalVoice(voiceId, emitterId);
+      return;
+    }
+    void physicalEngine.start(gateGroup, designRef.current).then((started) => {
+      if (started) return;
+      setPhysicalUnavailable(true);
+      startModalVoice(voiceId, emitterId);
+    });
+  }, [getPhysicalEngine, startModalVoice, usePhysical]);
+
+  const stopVoice = useCallback((voiceId: string, gateGroup: string) => {
+    physicalEngineRef.current?.release(gateGroup);
+    getAirflowEngine()?.release(voiceId);
+  }, [getAirflowEngine]);
+
+  const handlePreviewStart = useCallback(() => {
+    const emitter = designRef.current.emitters.find((candidate) => candidate.enabled) ?? designRef.current.emitters[0];
+    if (!emitter) return;
+    startVoice("preview", "*", emitter.id);
+  }, [startVoice]);
 
   const handlePreviewStop = useCallback(() => {
-    getAirflowEngine()?.release("preview");
-  }, [getAirflowEngine]);
+    stopVoice("preview", "*");
+  }, [stopVoice]);
+
+  // The physical model re-solves on every edit while a note is held, so
+  // valves, tone holes, pressure and bore changes bend the sounding note.
+  useEffect(() => {
+    physicalEngineRef.current?.update(hornSim.design);
+  }, [hornSim.design]);
 
   // While a voice is sounding, feed every design change (valve keys, part
   // throttles, grime, bore edits) back into it: the already-derived live
@@ -83,15 +149,10 @@ export default function App() {
   const handleTriggerEmitterKey = useCallback((key: string, pressed: boolean) => {
     hornSim.triggerEmitterKey(key, pressed);
     const emitter = hornSim.design.emitters.find((candidate) => matchesEmitterKey(candidate.airflowKeyBinding, key));
-    const airflowEngine = getAirflowEngine();
-    if (!emitter || !airflowEngine) return;
-    if (pressed) {
-      const result = runAcousticSimulation(hornSim.design);
-      airflowEngine.start(emitter.id, createSustainedAirflowPlan(result, hornSim.design, emitter.id));
-      return;
-    }
-    airflowEngine.release(emitter.id);
-  }, [getAirflowEngine, hornSim]);
+    if (!emitter) return;
+    if (pressed) startVoice(emitter.id, emitter.id, emitter.id);
+    else stopVoice(emitter.id, emitter.id);
+  }, [hornSim, startVoice, stopVoice]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -99,6 +160,7 @@ export default function App() {
       if (hornSim.design.emitters.some((emitter) => matchesEmitterKey(emitter.airflowKeyBinding, event.key))) {
         handleTriggerEmitterKey(event.key, true);
       }
+      hornSim.triggerToneHoleKey(event.key, true);
     }
 
     function handleKeyUp(event: KeyboardEvent) {
@@ -106,6 +168,7 @@ export default function App() {
       if (hornSim.design.emitters.some((emitter) => matchesEmitterKey(emitter.airflowKeyBinding, event.key))) {
         handleTriggerEmitterKey(event.key, false);
       }
+      hornSim.triggerToneHoleKey(event.key, false);
     }
 
     window.addEventListener("keydown", handleKeyDown);
@@ -114,7 +177,7 @@ export default function App() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("keyup", handleKeyUp);
     };
-  }, [handleTriggerEmitterKey, hornSim.design.emitters]);
+  }, [handleTriggerEmitterKey, hornSim.design.emitters, hornSim.triggerToneHoleKey]);
 
   return (
     <>
@@ -165,6 +228,27 @@ export default function App() {
                 onTriggerEmitterKey={handleTriggerEmitterKey}
                 onUpdateEmbouchure={hornSim.updateEmbouchure}
                 onStepEmbouchurePartial={hornSim.stepEmbouchurePartial}
+              />
+            </RailSection>
+            <RailSection title="Sound generators">
+              <GeneratorPanel
+                engine={synthesisEngine}
+                generators={resolveGenerators(hornSim.design)}
+                segments={hornSim.design.segments}
+                emitters={hornSim.design.emitters}
+                materials={hornSim.design.materials}
+                analysis={physicalAnalysis}
+                audioFallback={physicalUnavailable}
+                referenceMatch={referenceMatch}
+                onSetEngine={hornSim.setSynthesisEngine}
+                onAddGenerator={hornSim.addGenerator}
+                onUpdateGenerator={hornSim.updateGenerator}
+                onSetGeneratorKind={hornSim.setGeneratorKind}
+                onRemoveGenerator={hornSim.removeGenerator}
+                onTuneGenerator={hornSim.tuneGenerator}
+                onAddToneHole={hornSim.addToneHole}
+                onUpdateToneHole={hornSim.updateToneHole}
+                onRemoveToneHole={hornSim.removeToneHole}
               />
             </RailSection>
             <RailSection title="Valves">

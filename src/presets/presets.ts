@@ -1,3 +1,4 @@
+import { physicalPresets } from "./physicalPresets";
 import { createStraightHornDesign } from "../model/factory";
 import type { AcousticDesign, PresetFrequencyEstimate, SourceConfidence, Valve } from "../model/types";
 import { helium } from "../physics/gases";
@@ -19,6 +20,8 @@ function withBasics(id: string, name: string, description: string): AcousticDesi
 interface TrainHornBellSpec {
   label: string;
   note: string;
+  // Published or measured pitch when it is not an equal-tempered note.
+  frequencyHz?: number;
 }
 
 interface TrainHornPresetConfig {
@@ -230,14 +233,14 @@ const sirenPresets: AcousticDesign[] = [
     name: "Federal Signal SD-10 (dual tone)",
     manufacturer: "Federal Signal",
     model: "SD-10",
-    description: "Dual-tone electromechanical siren approximation; two chopper rows on one shaft produce a fixed hi/lo interval.",
+    description: "Dual-tone electromechanical siren; 9- and 12-port chopper rows on one shaft sound a fixed perfect fourth (the 12/9 ratio documented for the SD-10).",
     rotors: [
-      { id: "rotor-low", label: "Low chopper row (6 ports)", ports: 6, rpm: 5210 },
-      { id: "rotor-high", label: "High chopper row (8 ports)", ports: 8, rpm: 5210 }
+      { id: "rotor-low", label: "Low chopper row (9 ports)", ports: 9, rpm: 3450 },
+      { id: "rotor-high", label: "High chopper row (12 ports)", ports: 12, rpm: 3450 }
     ],
     toneEstimates: [
-      { label: "Low tone", frequencyHz: 521 },
-      { label: "High tone", frequencyHz: 695 }
+      { label: "Low tone", frequencyHz: 517.5 },
+      { label: "High tone", frequencyHz: 690 }
     ],
     sourceUrls: [sourceUrls.civilDefenseChopper, sourceUrls.civilDefenseSiren],
     materialComposition: "Cast aluminum chopper and stator with a steel projector; blower-fed low-pressure air."
@@ -266,14 +269,14 @@ const sirenPresets: AcousticDesign[] = [
     name: "ACA Allertor 125 (dual tone)",
     manufacturer: "American Signal (ACA)",
     model: "Allertor 125",
-    description: "Rotational dual-tone outdoor-warning siren matched to an ACA Allertor 125 recording, whose two tones sit near 600 and 671 Hz.",
+    description: "Rotational dual-tone outdoor-warning siren. 9- and 12-port rows on one shaft give the documented 12/9 (perfect fourth) interval; the speed is set so the tones match an Allertor 125 recording at 498 and 663 Hz.",
     rotors: [
-      { id: "rotor-low", label: "Low row (10 ports)", ports: 10, rpm: 3600 },
-      { id: "rotor-high", label: "High row (10 ports)", ports: 10, rpm: 4026 }
+      { id: "rotor-low", label: "Low row (9 ports)", ports: 9, rpm: 3318 },
+      { id: "rotor-high", label: "High row (12 ports)", ports: 12, rpm: 3318 }
     ],
     toneEstimates: [
-      { label: "Low tone", frequencyHz: 600 },
-      { label: "High tone", frequencyHz: 671 }
+      { label: "Low tone", frequencyHz: 497.7 },
+      { label: "High tone", frequencyHz: 663.6 }
     ],
     sourceUrls: [sourceUrls.civilDefenseSiren],
     materialComposition: "Cast rotor and stator with a rotating projector for area coverage."
@@ -283,11 +286,10 @@ const sirenPresets: AcousticDesign[] = [
     name: "Luftschutzsirene (WWII air-raid)",
     manufacturer: "Generic",
     model: "Hand/motor rotary",
-    description: "Low-pitched wartime civil-defense siren approximation matched to a Luftschutzsirene recording: a ~100 Hz fundamental with a strong harmonic series (dominant second harmonic near 200 Hz).",
-    rotors: [{ id: "rotor-main", label: "Chopper (10 ports)", ports: 10, rpm: 600 }],
+    description: "Wartime single-tone motor siren. The short reference clip shows a strong component near 400 Hz while the rotor is still changing speed, in line with the 400 Hz civil-defence tone quoted for European sirens; modelled as 9 ports at 2670 rpm.",
+    rotors: [{ id: "rotor-main", label: "Chopper (9 ports)", ports: 9, rpm: 2670 }],
     toneEstimates: [
-      { label: "Fundamental", frequencyHz: 100 },
-      { label: "Second harmonic", frequencyHz: 200 }
+      { label: "Fundamental", frequencyHz: 400.5 }
     ],
     projectorLengthMeters: 0.8,
     projectorRadiusMeters: 0.34,
@@ -327,10 +329,10 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Nathan AirChime K5LA",
     manufacturer: "Nathan AirChime",
     model: "K5LA",
-    description: "Five-chime low-profile North American locomotive horn preset with K-series American tuning.",
+    description: "Five-chime low-profile North American locomotive horn in its published factory tuning D#, F#, G#, B, D# (311, 370, 415, 494, 622 Hz: a B major sixth chord). A field recording measures the same chord 3-4% sharp.",
     bells: notes(["D#4", "F#4", "G#4", "B4", "D#5"]),
-    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.hornblastersNathan, sourceUrls.kTuningReference],
-    sourceConfidence: "engineering-estimate",
+    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.hornblastersNathan, sourceUrls.kTuningReference, sourceUrls.vibrationDataTrainHorn],
+    sourceConfidence: "sourced",
     materialComposition: "Cast aluminum horn bells and manifold with stainless fasteners; exact alloy varies by production run."
   }),
   createTrainHornPreset({
@@ -338,10 +340,10 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Nathan AirChime P5 / P-12345",
     manufacturer: "Nathan AirChime",
     model: "P5 / P-12345",
-    description: "Five-chime sand-cast P-series locomotive horn approximation using published P-series family notes and enthusiast tuning references.",
-    bells: notes(["C#4", "E4", "G4", "C5", "D#5"]),
+    description: "Five-chime sand-cast P-series locomotive horn in its original factory tuning, C#, E, G, A, C# (an A dominant seventh chord), as tabulated in Irvine's Train Horn Acoustics.",
+    bells: notes(["C#4", "E4", "G4", "A4", "C#5"]),
     sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.hornblastersNathan, sourceUrls.pSeriesReference, sourceUrls.vibrationDataTrainHorn],
-    sourceConfidence: "engineering-estimate",
+    sourceConfidence: "sourced",
     materialComposition: "Sand-cast aluminum bells on a heavier cast manifold; exact alloy and bell vintage affect tuning."
   }),
   createTrainHornPreset({
@@ -349,10 +351,10 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Nathan AirChime K3LA",
     manufacturer: "Nathan AirChime",
     model: "K3LA",
-    description: "Three-chime K-series low-profile horn approximation using D#, F#, B American tuning.",
+    description: "Three-chime K-series low-profile horn with the published D#, F#, B tuning (311, 370, 494 Hz), a B major triad.",
     bells: notes(["D#4", "F#4", "B4"]),
-    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.hornblastersNathan, sourceUrls.kTuningReference],
-    sourceConfidence: "engineering-estimate",
+    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.hornblastersNathan, sourceUrls.kTuningReference, sourceUrls.vibrationDataTrainHorn],
+    sourceConfidence: "sourced",
     materialComposition: "Cast aluminum K-series bells and low-profile manifold."
   }),
   createTrainHornPreset({
@@ -382,8 +384,8 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Leslie SuperTyfon S5T / RS5T",
     manufacturer: "Leslie",
     model: "S5T / RS5T",
-    description: "Five-chime SuperTyfon preset based on Leslie S5T replacement-family tuning references.",
-    bells: notes(["D#4", "F#4", "A4", "C#5", "D#5"]),
+    description: "Five-chime SuperTyfon. Its three lower bells follow the published RS-3L pitches (255, 311, 440 Hz) with F# and C# added; a field recording measures 263, 320, 371, 445 and 559 Hz, the same chord about 3% sharp.",
+    bells: [{ label: "C4", note: "C4", frequencyHz: 255 }, ...notes(["D#4", "F#4", "A4", "C#5"])],
     sourceUrls: [sourceUrls.leslieReference, sourceUrls.vibrationDataTrainHorn],
     sourceConfidence: "engineering-estimate",
     materialComposition: "Cast metal SuperTyfon bells with separate power chambers and manifold; vintage castings vary."
@@ -393,10 +395,10 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Leslie S3L / RS3L",
     manufacturer: "Leslie",
     model: "S3L / RS3L",
-    description: "Three-chime Leslie preset using commonly cited B, D#, A chord approximation.",
-    bells: notes(["B3", "D#4", "A4"]),
+    description: "Three-chime Leslie with the published RS-3L pitches 255, 311 and 440 Hz (the low bell sits between B and C); a field recording measures 263, 321 and 455 Hz.",
+    bells: [{ label: "C4", note: "C4", frequencyHz: 255 }, ...notes(["D#4", "A4"])],
     sourceUrls: [sourceUrls.leslieReference, sourceUrls.vibrationDataTrainHorn],
-    sourceConfidence: "engineering-estimate",
+    sourceConfidence: "sourced",
     materialComposition: "Cast SuperTyfon bells with separate chambers and manifold."
   }),
   createTrainHornPreset({
@@ -404,8 +406,8 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Wabco / Westinghouse E2",
     manufacturer: "Wabco / Westinghouse",
     model: "E2",
-    description: "Low two-chime early diesel-era horn approximation. A recording measures a ~153 Hz (D#3) fundamental with a strong octave, so this is tuned low rather than to the previously assumed C#4/A4.",
-    bells: notes(["D#3", "A#3"]),
+    description: "Single-note early diesel-era \"honker\". A recording measures a 151 Hz fundamental (just under D#3) with a long, strong harmonic series and no second chime.",
+    bells: [{ label: "D#3", note: "D#3", frequencyHz: 151 }],
     sourceUrls: [sourceUrls.vibrationDataTrainHorn, sourceUrls.leslieReference],
     sourceConfidence: "engineering-estimate",
     materialComposition: "Cast metal dual-chime horn body; exact production metallurgy varies."
@@ -415,10 +417,10 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Nathan AirChime M5",
     manufacturer: "Nathan AirChime",
     model: "M5",
-    description: "Five-chime M-series horn approximation using A-dominant-family tuning references.",
+    description: "Five-chime M-series horn in the original tuning C#, E, G, A, C# (277, 330, 392, 440, 554 Hz) it shares with the first P5 and the Canadian H5; a recording measures 286, 334, 389, 464 and 569 Hz.",
     bells: notes(["C#4", "E4", "G4", "A4", "C#5"]),
     sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.hornblastersNathan, sourceUrls.vibrationDataTrainHorn],
-    sourceConfidence: "engineering-estimate",
+    sourceConfidence: "sourced",
     materialComposition: "Cast aluminum M-series bells and manifold."
   }),
   createTrainHornPreset({
@@ -426,11 +428,44 @@ const realWorldTrainHornPresets: AcousticDesign[] = [
     name: "Nathan AirChime K3H",
     manufacturer: "Nathan AirChime",
     model: "K3H",
-    description: "Three-chime K-series high tuning approximation with F#, A#, C# chord set.",
-    bells: notes(["F#4", "A#4", "C#5"]),
-    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.kTuningReference],
-    sourceConfidence: "engineering-estimate",
+    description: "Three-chime K-series high tuning with the published D#, F#, A# chord (311, 370, 466 Hz).",
+    bells: notes(["D#4", "F#4", "A#4"]),
+    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.kTuningReference, sourceUrls.vibrationDataTrainHorn],
+    sourceConfidence: "sourced",
     materialComposition: "Cast aluminum K-series bells and manifold."
+  }),
+  createTrainHornPreset({
+    id: "preset-nathan-k5h",
+    name: "Nathan AirChime K5H",
+    manufacturer: "Nathan AirChime",
+    model: "K5H",
+    description: "Five-chime K-series high tuning D#, F#, A#, C, D# (311, 370, 466, 523, 622 Hz) as tabulated in Irvine's Train Horn Acoustics: a diminished-flavoured chord, brighter than the K5LA.",
+    bells: notes(["D#4", "F#4", "A#4", "C5", "D#5"]),
+    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.vibrationDataTrainHorn],
+    sourceConfidence: "sourced",
+    materialComposition: "Cast aluminum K-series bells and manifold."
+  }),
+  createTrainHornPreset({
+    id: "preset-nathan-p5a",
+    name: "Nathan AirChime P5A",
+    manufacturer: "Nathan AirChime",
+    model: "P5A",
+    description: "American-tuned P5: the fourth bell is raised a semitone to give C#, E, G, A#, C# (277, 330, 392, 466, 554 Hz), a fully diminished seventh chord.",
+    bells: notes(["C#4", "E4", "G4", "A#4", "C#5"]),
+    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.vibrationDataTrainHorn],
+    sourceConfidence: "sourced",
+    materialComposition: "Sand-cast aluminum P-series bells on a cast manifold."
+  }),
+  createTrainHornPreset({
+    id: "preset-nathan-p3",
+    name: "Nathan AirChime P3",
+    manufacturer: "Nathan AirChime",
+    model: "P3",
+    description: "Three-chime P-series horn sounding C#, E, A (277, 330, 440 Hz), an A major triad in first inversion.",
+    bells: notes(["C#4", "E4", "A4"]),
+    sourceUrls: [sourceUrls.nathanOfficial, sourceUrls.vibrationDataTrainHorn],
+    sourceConfidence: "sourced",
+    materialComposition: "Sand-cast aluminum P-series bells on a cast manifold."
   }),
   createTrainHornPreset({
     id: "preset-leslie-a200",
@@ -453,7 +488,7 @@ export const presetDesigns: AcousticDesign[] = [
     return design;
   })(),
   (() => {
-    const design = withBasics("preset-vuvuzela", "Vuvuzela approximation", "Long plastic flared tube with high wall damping.");
+    const design = withBasics("preset-vuvuzela", "Vuvuzela approximation", "Plastic stadium horn: a flaring tube blown with the lips on its lowest resonance, cut to sound the B flat 3 (about 235 Hz) that recordings measure.");
     design.segments[0].lengthMeters = 0.65;
     design.segments[0].outletRadiusMeters = 0.055;
     design.segments[0].materialId = "polycarbonate";
@@ -461,7 +496,7 @@ export const presetDesigns: AcousticDesign[] = [
   })(),
   createBbTrumpetPreset(),
   (() => {
-    const design = withBasics("preset-trombone", "Trombone approximation", "Long brass slide-style path represented as an editable single segment.");
+    const design = withBasics("preset-trombone", "Trombone approximation", "Tenor trombone, slide closed, reduced to one flaring tube cut so its second resonance is B flat 2. Being a single cone, its upper partials run sharper than a real trombone's.");
     design.segments[0].lengthMeters = 2.7;
     design.segments[0].outletRadiusMeters = 0.08;
     return design;
@@ -535,7 +570,7 @@ export const presetDesigns: AcousticDesign[] = [
     return design;
   })(),
   (() => {
-    const design = withBasics("preset-air-raid-siren", "Air Raid / Tornado Siren approximation", "Procedural chopper siren with rotor RPM automation and Doppler preview controls.");
+    const design = withBasics("preset-air-raid-siren", "Air Raid / Tornado Siren approximation", "Single-tone motor siren with rotor RPM automation and Doppler preview. Eight ports at 2910 rpm give 388 Hz, the steady pitch measured in two field recordings of municipal air-raid sirens (and close to the 400 Hz civil-defence tone quoted for European sirens).");
     design.segments[0].profile = "chamber";
     design.segments[0].label = "Rotor chamber";
     design.segments[0].lengthMeters = 0.52;
@@ -546,7 +581,7 @@ export const presetDesigns: AcousticDesign[] = [
     design.emitters[0].label = "Blower airflow";
     design.emitters[0].pressurePa = 900;
     design.emitters[0].flowRateM3S = 0.18;
-    design.emitters[0].frequencyHz = 600;
+    design.emitters[0].frequencyHz = 388;
     design.timeline.durationSeconds = 8;
     design.timeline.currentTimeSeconds = 1.5;
     design.timeline.doppler = {
@@ -561,9 +596,9 @@ export const presetDesigns: AcousticDesign[] = [
         label: "Main chopper rotor",
         segmentId: "seg-main",
         enabled: true,
-        ports: 12,
-        blades: 12,
-        rpm: 3450,
+        ports: 8,
+        blades: 8,
+        rpm: 2910,
         keyBinding: "R",
         pressed: false,
         accelerationMs: 1800,
@@ -581,8 +616,8 @@ export const presetDesigns: AcousticDesign[] = [
         targetId: "rotor-main",
         keyframes: [
           { id: "kf-rotor-rpm-start", timeSeconds: 0, value: 0, curve: "linear" },
-          { id: "kf-rotor-rpm-accel", timeSeconds: 2, value: 3450, curve: "ease-in-out" },
-          { id: "kf-rotor-rpm-hold", timeSeconds: 6, value: 3450, curve: "linear" },
+          { id: "kf-rotor-rpm-accel", timeSeconds: 2, value: 2910, curve: "ease-in-out" },
+          { id: "kf-rotor-rpm-hold", timeSeconds: 6, value: 2910, curve: "linear" },
           { id: "kf-rotor-rpm-stop", timeSeconds: 8, value: 0, curve: "soft-stop" }
         ]
       },
@@ -604,7 +639,8 @@ export const presetDesigns: AcousticDesign[] = [
   })(),
   ...realWorldTrainHornPresets,
   ...sirenPresets,
-  ...steamWhistlePresets
+  ...steamWhistlePresets,
+  ...physicalPresets
 ];
 
 function createTrainHornPreset(config: TrainHornPresetConfig): AcousticDesign {
@@ -612,7 +648,7 @@ function createTrainHornPreset(config: TrainHornPresetConfig): AcousticDesign {
   const frequencies = config.bells.map((bell, index) => ({
     ...bell,
     label: `Bell ${index + 1}`,
-    frequencyHz: noteFrequencyHz(bell.note)
+    frequencyHz: bell.frequencyHz ?? noteFrequencyHz(bell.note)
   }));
   const bellLengthsMeters = frequencies.map((estimate) => quarterWaveLengthMeters(estimate.frequencyHz));
   const outletRadii = frequencies.map((estimate) => Math.min(0.18, Math.max(0.075, 0.055 * Math.sqrt(440 / estimate.frequencyHz))));

@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { presetDesigns } from "../presets/presets";
+import { physicalPresets } from "../presets/physicalPresets";
 
 type HornType =
   | "train-horn"
@@ -111,7 +112,9 @@ describe("preset-linked calibration sample library", () => {
       }
     }
 
-    for (const preset of presetDesigns) {
+    // Presets authored purely from physics (no source recordings) are exempt.
+    const physicsOnly = new Set(physicalPresets.map((preset) => preset.id));
+    for (const preset of presetDesigns.filter((candidate) => !physicsOnly.has(candidate.id))) {
       expect(sampleCountsByPreset.get(preset.id) ?? 0, `${preset.id} should have mapped samples`).toBeGreaterThanOrEqual(2);
     }
   });

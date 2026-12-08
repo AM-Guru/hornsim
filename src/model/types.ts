@@ -1,5 +1,6 @@
 export type SegmentProfile = "cylinder" | "cone" | "exponential" | "bell" | "chamber";
-export type NodeRole = "inlet" | "junction" | "outlet" | "valve-seat";
+// "cap" is a closed (stopped) end: a dead-end wall rather than an open mouth.
+export type NodeRole = "inlet" | "junction" | "outlet" | "valve-seat" | "cap";
 export type ExcitationType = "pressure" | "flow" | "impulse" | "noise" | "periodic";
 export type SolverAccuracyMode = "fast" | "balanced" | "high";
 export type SolverExecutionMode = "direct" | "worker";
@@ -42,6 +43,28 @@ export interface AcousticSegment {
   surfaceFinish: SurfaceFinish;
   surface: VectorSurface;
   grime?: GrimeSettings;
+  // Side holes drilled through the wall (woodwind finger holes, vents).
+  toneHoles?: ToneHole[];
+  // 0 = a thin unflanged pipe end, 1 = mouth set in a large baffle/flange.
+  // Only used when this segment ends at an outlet. Defaults to 0.
+  mouthFlange?: number;
+}
+
+// A side hole through the bore wall. Open, it vents the air column at that
+// point and shortens the sounding length; closed, it is a small dead volume.
+// A bound key toggles it from its rest state while held (a finger or a pad).
+export interface ToneHole {
+  id: string;
+  label: string;
+  // Distance from the host segment's inlet to the hole centerline.
+  positionMeters: number;
+  radiusMeters: number;
+  // Wall/chimney height the hole passes through.
+  chimneyMeters: number;
+  // Rest state: true = open until its key closes it (a finger hole).
+  open: boolean;
+  keyBinding: string;
+  pressed: boolean;
 }
 
 export interface PresetFrequencyEstimate {
@@ -290,6 +313,144 @@ export interface MechanicalPart {
   grime?: GrimeSettings;
 }
 
+// ---------------------------------------------------------------------------
+// Sound generators: the physical mechanism that turns steady supply air (or
+// electrical/mechanical drive) into an oscillating flow at the throat of a
+// bore. The time-domain engine couples each generator to the reflection
+// function of the bore it is mounted on, so the emitted pitch and timbre are
+// decided by the physics, not by a table of target notes.
+export type SoundGeneratorKind =
+  | "diaphragm" // air-horn diaphragm valve (train, truck, ship horns)
+  | "lip-reed" // a player's lips (brass, vuvuzela, bugle)
+  | "cane-reed" // inward-beating reed (clarinet, saxophone, reed horns)
+  | "air-jet" // jet across an edge (flute, flue pipe, steam and pea whistles)
+  | "siren-chopper" // rotor ports chopping a blower stream
+  | "electro-driver" // compression driver fed by a tone generator
+  | "klaxon" // motor-driven toothed wheel rasping a diaphragm
+  | "turbulent-jet"; // steady blast: broadband jet/nozzle noise only
+
+export interface DiaphragmParams {
+  radiusMeters: number;
+  thicknessMeters: number;
+  materialId: string;
+  // Radius of the throat nozzle the diaphragm seats against.
+  nozzleRadiusMeters: number;
+  // How far the diaphragm is pressed into its seat at rest (preload).
+  preloadMeters: number;
+  // Match the diaphragm resonance to the bore the way a horn maker pairs a
+  // diaphragm with its bell: resonance = tuneRatio x first bore resonance.
+  autoTune: boolean;
+  tuneRatio: number;
+}
+
+export interface LipParams {
+  // Lip resonance used when the embouchure is not locked to a bore partial.
+  frequencyHz: number;
+  // Lip resonance as a fraction of the targeted bore resonance when the
+  // embouchure lock is on (outward-striking lips buzz a little below pitch).
+  tensionRatio: number;
+  restOpeningMeters: number;
+  widthMeters: number;
+  quality: number;
+}
+
+export interface ReedParams {
+  resonanceHz: number;
+  // Blowing pressure that just holds the reed shut against the lay.
+  closingPressurePa: number;
+  restOpeningMeters: number;
+  widthMeters: number;
+  quality: number;
+}
+
+export interface JetParams {
+  // Height of the flue slit the jet emerges from.
+  flueHeightMeters: number;
+  // Width of the mouth (for an annular steam-whistle slot, its circumference).
+  mouthWidthMeters: number;
+  // Flue-to-edge distance (the "cut-up").
+  cutUpMeters: number;
+  // Cut the mouth automatically so the pipe's lowest mode speaks at the
+  // current blowing pressure (cutUpMeters is then ignored).
+  autoVoice?: boolean;
+}
+
+export interface ChopperParams {
+  rotorRadiusMeters: number;
+  // Total stator port area uncovered when the ports line up (per rotor row).
+  portAreaM2: number;
+  // Angular fraction of each port pitch that is open, rotor and stator.
+  rotorDuty: number;
+  statorDuty: number;
+  // True when the rotor is its own centrifugal blower (most sirens); false
+  // when a separate blower holds the supply pressure (Thunderbolt-style).
+  selfBlowing: boolean;
+  leakFraction: number;
+}
+
+export type ToneProgram = "steady" | "two-tone" | "wail" | "yelp" | "hi-lo" | "pulse" | "phaser";
+
+export interface DriverParams {
+  program: ToneProgram;
+  lowFrequencyHz: number;
+  highFrequencyHz: number;
+  // Sweeps/alternations per second for wail, yelp, hi-lo, pulse, phaser.
+  cycleRateHz: number;
+  waveform: "sine" | "square";
+  amplifierVolts: number;
+  movingMassKg: number;
+  resonanceHz: number;
+  forceFactorTm: number;
+  coilResistanceOhms: number;
+  diaphragmRadiusMeters: number;
+}
+
+export interface KlaxonParams {
+  teeth: number;
+  rpm: number;
+  toothHeightMeters: number;
+  diaphragmRadiusMeters: number;
+  diaphragmThicknessMeters: number;
+  materialId: string;
+  spinUpMs: number;
+  spinDownMs: number;
+}
+
+export interface TurbulentJetParams {
+  orificeRadiusMeters: number;
+}
+
+export interface SoundGenerator {
+  id: string;
+  label: string;
+  kind: SoundGeneratorKind;
+  enabled: boolean;
+  // Mounted at the inlet of this segment; it excites everything downstream.
+  segmentId: string;
+  // Air supply that gates it. Defaults to the first enabled emitter.
+  emitterId?: string;
+  // Gauge pressure of the supply at the generator (blowing pressure).
+  supplyPressurePa: number;
+  // Turbulence noise riding on the flow, 0 = ideal laminar, 1 = typical.
+  flowNoise: number;
+  diaphragm?: DiaphragmParams;
+  lips?: LipParams;
+  reed?: ReedParams;
+  jet?: JetParams;
+  chopper?: ChopperParams;
+  driver?: DriverParams;
+  klaxon?: KlaxonParams;
+  turbulentJet?: TurbulentJetParams;
+}
+
+export type SynthesisEngine = "physical" | "modal";
+
+export interface SynthesisSettings {
+  // "physical" runs the time-domain engine; "modal" keeps the earlier
+  // additive voice built from solved resonances and documented preset tones.
+  engine: SynthesisEngine;
+}
+
 export interface TimelineKeyframe {
   id: string;
   timeSeconds: number;
@@ -401,6 +562,10 @@ export interface AcousticDesign {
   valves: Valve[];
   embouchure?: EmbouchureSettings;
   mechanicalParts?: MechanicalPart[];
+  // When absent, generators are inferred from the design (see
+  // model/generators.ts) so designs saved before the physical engine load.
+  generators?: SoundGenerator[];
+  synthesis?: SynthesisSettings;
   timeline: Timeline;
   solverSettings: SolverSettings;
   scene?: SceneSettings;
